@@ -1,0 +1,1501 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YouTube & AI Video Audit: Добробут — BH Agency</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg-primary: #111110;
+  --bg-secondary: #161615;
+  --bg-card: #1A1A18;
+  --bg-card-hover: #222220;
+  --text-primary: #FFFFFF;
+  --text-secondary: #A0A09E;
+  --text-muted: #6B6B69;
+  --lime: #C8FF3E;
+  --lime-light: #D4FF6E;
+  --lime-dark: #A8E020;
+  --gold: #C8FF3E;
+  --gold-light: #D4FF6E;
+  --gold-dark: #A8E020;
+  --blue: #4A90D9;
+  --blue-light: #6BAAEF;
+  --blue-dark: #2D6CB5;
+  --green: #22C55E;
+  --red: #EF4444;
+  --orange: #F59E0B;
+  --purple: #A855F7;
+  --border: rgba(200, 255, 62, 0.1);
+  --border-subtle: rgba(255,255,255,0.06);
+  --shadow: 0 4px 24px rgba(0,0,0,0.5);
+  --shadow-lime: 0 0 40px rgba(200, 255, 62, 0.07);
+  --radius: 6px;
+  --radius-lg: 12px;
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-heading: 'Manrope', -apple-system, sans-serif;
+}
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 100px; font-size: 16px; }
+body { font-family: var(--font-body); background: var(--bg-primary); color: var(--text-primary); line-height: 1.7; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+
+.progress-bar { position: fixed; top: 0; left: 0; width: 0%; height: 2px; background: var(--lime); z-index: 10000; transition: width 0.1s linear; }
+
+.sidebar-nav { position: fixed; left: 0; top: 50%; transform: translateY(-50%); z-index: 9999; display: flex; flex-direction: column; gap: 2px; padding: 12px 0; background: rgba(17,17,16,0.95); border-right: 1px solid var(--border); border-radius: 0 6px 6px 0; backdrop-filter: blur(10px); }
+.sidebar-nav a { display: flex; align-items: center; justify-content: center; width: 36px; height: 28px; font-family: var(--font-heading); font-size: 10px; font-weight: 700; color: rgba(255,255,255,0.2); text-decoration: none; transition: all 0.3s; position: relative; letter-spacing: 0.5px; }
+.sidebar-nav a:hover { color: var(--lime); background: rgba(200,255,62,0.06); }
+.sidebar-nav a.active { color: var(--lime); background: rgba(200,255,62,0.08); border-right: 2px solid var(--lime); }
+.sidebar-nav a:hover::after { content: attr(data-tooltip); position: absolute; left: 42px; white-space: nowrap; background: rgba(17,17,16,0.98); border: 1px solid var(--border); color: var(--text-primary); padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: 600; pointer-events: none; z-index: 10001; }
+
+.back-to-top { position: fixed; bottom: 30px; right: 30px; width: 44px; height: 44px; background: var(--lime); color: var(--bg-primary); border: none; border-radius: 6px; font-size: 1.1rem; font-weight: 900; cursor: pointer; z-index: 9999; opacity: 0; transform: translateY(20px); transition: var(--transition); }
+.back-to-top.visible { opacity: 1; transform: translateY(0); }
+.back-to-top:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(200,255,62,0.3); }
+
+.container { max-width: 1100px; margin: 0 auto; padding: 0 40px 0 80px; }
+.section { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; padding: 80px 0; border-bottom: 1px solid var(--border-subtle); }
+.section.visible { opacity: 1; transform: translateY(0); }
+
+/* HEADER */
+.header { position: relative; padding: 120px 0 80px; text-align: center; overflow: hidden; }
+.header::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: radial-gradient(ellipse at 50% -20%, rgba(200,255,62,0.06) 0%, transparent 60%); pointer-events: none; }
+.header-logo { font-family: var(--font-heading); font-size: 1.4rem; font-weight: 900; letter-spacing: 2px; color: var(--text-primary); margin-bottom: 40px; position: relative; display: inline-block; }
+.header-logo span { color: var(--lime); }
+.header h1 { font-family: var(--font-heading); font-size: 3rem; font-weight: 800; line-height: 1.15; margin-bottom: 16px; color: var(--text-primary); letter-spacing: -0.03em; }
+.header h1 em { font-style: normal; color: var(--lime); }
+.header .subtitle { font-size: 1.15rem; color: var(--text-secondary); font-weight: 400; margin-bottom: 8px; }
+.header .date { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 24px; font-family: var(--font-heading); font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; }
+.header .confidential { display: inline-block; padding: 6px 20px; border: 1px solid var(--border); border-radius: 40px; font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; color: var(--text-muted); font-family: var(--font-heading); font-weight: 600; }
+.header-divider { width: 60px; height: 2px; background: var(--lime); margin: 40px auto; }
+
+.toc { padding: 60px 0; }
+.toc h2 { font-family: var(--font-heading); font-size: 1.6rem; font-weight: 800; color: var(--text-primary); text-align: center; margin-bottom: 40px; letter-spacing: -0.02em; }
+.toc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 8px; }
+.toc-item { display: flex; align-items: center; gap: 16px; padding: 14px 18px; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius); text-decoration: none; color: var(--text-primary); transition: var(--transition); }
+.toc-item:hover { background: var(--bg-card-hover); border-color: var(--border); transform: translateX(3px); }
+.toc-num { font-family: var(--font-heading); font-size: 1.3rem; font-weight: 900; color: var(--lime); opacity: 0.7; min-width: 36px; }
+.toc-label { font-size: 0.88rem; font-weight: 500; color: var(--text-secondary); }
+
+.section-header { margin-bottom: 48px; }
+.section-num { font-family: var(--font-heading); font-size: 5rem; font-weight: 900; color: var(--lime); opacity: 0.08; line-height: 1; margin-bottom: -24px; letter-spacing: -0.05em; }
+.section-title { font-family: var(--font-heading); font-size: 2rem; font-weight: 800; color: var(--text-primary); line-height: 1.2; position: relative; padding-left: 16px; border-left: 3px solid var(--lime); letter-spacing: -0.02em; }
+
+.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 40px; }
+.stat-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius); padding: 28px 24px; text-align: center; transition: var(--transition); position: relative; overflow: hidden; }
+.stat-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--lime); opacity: 0.6; }
+.stat-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lime); border-color: var(--border); }
+.stat-icon { font-size: 1.6rem; margin-bottom: 12px; display: block; }
+.stat-value { font-family: var(--font-heading); font-size: 2rem; font-weight: 900; color: var(--lime); line-height: 1.1; margin-bottom: 4px; letter-spacing: -0.03em; }
+.stat-label { font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; font-weight: 700; font-family: var(--font-heading); }
+.stat-sublabel { font-size: 0.73rem; color: var(--text-muted); margin-top: 4px; }
+
+.score-bar-item { display: flex; align-items: center; gap: 16px; margin-bottom: 14px; }
+.score-bar-label { min-width: 200px; font-size: 0.88rem; color: var(--text-secondary); }
+.score-bar-track { flex: 1; height: 8px; background: rgba(255,255,255,0.04); border-radius: 4px; overflow: hidden; }
+.score-bar-fill { height: 100%; border-radius: 4px; transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1); width: 0; }
+.score-bar-fill.high { background: var(--green); }
+.score-bar-fill.medium { background: var(--lime); }
+.score-bar-fill.low { background: var(--red); }
+.score-bar-value { min-width: 80px; text-align: right; font-weight: 700; font-size: 0.85rem; color: var(--text-primary); font-family: var(--font-heading); }
+
+.data-table-wrapper { overflow-x: auto; border-radius: var(--radius); border: 1px solid var(--border-subtle); margin: 24px 0; }
+.data-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+.data-table th { background: var(--bg-card); color: var(--lime); font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.7rem; padding: 14px 16px; text-align: left; border-bottom: 1px solid var(--border); font-family: var(--font-heading); }
+.data-table td { padding: 12px 16px; border-bottom: 1px solid rgba(255,255,255,0.03); color: var(--text-secondary); }
+.data-table tr:hover td { background: rgba(200,255,62,0.02); color: var(--text-primary); }
+.data-table .highlight-row td { background: rgba(200,255,62,0.04); color: var(--lime); font-weight: 600; }
+
+.bar-chart { display: flex; flex-direction: column; gap: 12px; margin: 24px 0; }
+.bar-row { display: flex; align-items: center; gap: 12px; }
+.bar-label { min-width: 220px; font-size: 0.85rem; color: var(--text-secondary); text-align: right; }
+.bar-track { flex: 1; height: 26px; background: rgba(255,255,255,0.03); border-radius: 3px; overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 3px; display: flex; align-items: center; justify-content: flex-end; padding-right: 10px; font-size: 0.75rem; font-weight: 700; color: var(--bg-primary); transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1); width: 0; font-family: var(--font-heading); }
+.bar-fill.gold { background: var(--lime); color: #111110; }
+.bar-fill.blue { background: var(--blue); color: #fff; }
+.bar-fill.green { background: var(--green); color: #fff; }
+.bar-fill.red { background: var(--red); color: #fff; }
+.bar-fill.purple { background: var(--purple); color: #fff; }
+.bar-fill.orange { background: var(--orange); color: #111110; }
+.bar-percent { min-width: 50px; font-size: 0.8rem; font-weight: 700; color: var(--text-muted); font-family: var(--font-heading); }
+
+.callout { background: var(--bg-card); border-left: 3px solid var(--lime); border-radius: 0 var(--radius) var(--radius) 0; padding: 24px 28px; margin: 24px 0; }
+.callout.blue { border-left-color: var(--blue); }
+.callout.red { border-left-color: var(--red); }
+.callout.green { border-left-color: var(--green); }
+.callout h4 { font-family: var(--font-heading); font-size: 1rem; font-weight: 700; margin-bottom: 8px; color: var(--lime); }
+.callout.blue h4 { color: var(--blue-light); }
+.callout.red h4 { color: var(--red); }
+.callout.green h4 { color: var(--green); }
+.callout p, .callout li { font-size: 0.9rem; color: var(--text-secondary); line-height: 1.8; }
+.callout ul { list-style: none; padding-left: 0; }
+.callout li::before { content: '→'; color: var(--lime); font-weight: 700; margin-right: 8px; }
+
+.key-finding { background: rgba(200,255,62,0.04); border: 1px solid rgba(200,255,62,0.15); border-radius: var(--radius-lg); padding: 40px; margin: 40px 0; text-align: center; }
+.key-finding-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--lime); margin-bottom: 16px; font-weight: 700; font-family: var(--font-heading); }
+.key-finding p { font-size: 1.1rem; line-height: 1.8; color: var(--text-secondary); }
+.key-finding strong { color: var(--text-primary); }
+
+.comparison { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 24px 0; }
+.comparison-box { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius); padding: 28px; }
+.comparison-box.current { border-top: 2px solid var(--red); }
+.comparison-box.ideal { border-top: 2px solid var(--lime); }
+.comparison-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 700; margin-bottom: 20px; font-family: var(--font-heading); }
+.comparison-box.current .comparison-label { color: var(--red); }
+.comparison-box.ideal .comparison-label { color: var(--lime); }
+
+.priority-list { counter-reset: priority; display: flex; flex-direction: column; gap: 12px; }
+.priority-item { display: flex; align-items: flex-start; gap: 20px; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius); padding: 24px; transition: var(--transition); }
+.priority-item:hover { border-color: var(--border); transform: translateX(3px); }
+.priority-num { font-family: var(--font-heading); font-size: 2.5rem; font-weight: 900; color: var(--lime); opacity: 0.25; min-width: 50px; text-align: center; line-height: 1; letter-spacing: -0.04em; }
+.priority-content h4 { font-family: var(--font-heading); font-size: 0.95rem; font-weight: 700; color: var(--text-primary); margin-bottom: 4px; }
+.priority-content p { font-size: 0.85rem; color: var(--text-secondary); }
+.priority-tag { font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; padding: 2px 8px; border-radius: 3px; background: rgba(200,255,62,0.1); color: var(--lime); margin-top: 8px; display: inline-block; font-family: var(--font-heading); }
+
+.insight-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin: 24px 0; }
+.insight-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 28px; position: relative; overflow: hidden; transition: var(--transition); }
+.insight-card:hover { border-color: var(--border); transform: translateY(-3px); }
+.insight-card.critical { border-left: 3px solid var(--red); }
+.insight-card.warning { border-left: 3px solid var(--orange); }
+.insight-card.opportunity { border-left: 3px solid var(--lime); }
+.insight-card.info { border-left: 3px solid var(--blue); }
+.insight-card .insight-icon { font-size: 1.8rem; margin-bottom: 12px; display: block; }
+.insight-card .insight-stat { font-family: var(--font-heading); font-size: 2.4rem; font-weight: 900; line-height: 1.1; margin-bottom: 8px; letter-spacing: -0.04em; }
+.insight-card.critical .insight-stat { color: var(--red); }
+.insight-card.warning .insight-stat { color: var(--orange); }
+.insight-card.opportunity .insight-stat { color: var(--lime); }
+.insight-card.info .insight-stat { color: var(--blue-light); }
+.insight-card .insight-title { font-family: var(--font-heading); font-size: 0.9rem; font-weight: 700; color: var(--text-primary); margin-bottom: 6px; }
+.insight-card .insight-desc { font-size: 0.82rem; color: var(--text-secondary); line-height: 1.6; }
+
+.badge { display: inline-block; padding: 2px 10px; border-radius: 3px; font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; font-family: var(--font-heading); }
+.badge-gold { background: rgba(200,255,62,0.1); color: var(--lime); }
+.badge-green { background: rgba(34,197,94,0.12); color: var(--green); }
+.badge-red { background: rgba(239,68,68,0.12); color: var(--red); }
+.badge-blue { background: rgba(74,144,217,0.12); color: var(--blue-light); }
+.badge-orange { background: rgba(245,158,11,0.12); color: var(--orange); }
+
+.swot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 24px 0; }
+.swot-box { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 28px; }
+.swot-box.strengths { border-top: 2px solid var(--green); }
+.swot-box.weaknesses { border-top: 2px solid var(--red); }
+.swot-box.opportunities { border-top: 2px solid var(--lime); }
+.swot-box.threats { border-top: 2px solid var(--orange); }
+.swot-label { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.12em; font-weight: 700; margin-bottom: 16px; font-family: var(--font-heading); }
+.swot-box.strengths .swot-label { color: var(--green); }
+.swot-box.weaknesses .swot-label { color: var(--red); }
+.swot-box.opportunities .swot-label { color: var(--lime); }
+.swot-box.threats .swot-label { color: var(--orange); }
+.swot-list { list-style: none; padding: 0; }
+.swot-list li { font-size: 0.84rem; color: var(--text-secondary); padding: 5px 0; border-bottom: 1px solid rgba(255,255,255,0.03); line-height: 1.5; }
+.swot-list li:last-child { border-bottom: none; }
+
+.package-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin: 32px 0; }
+.package-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 32px; position: relative; overflow: hidden; transition: var(--transition); }
+.package-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lime); }
+.package-card.recommended { border-color: var(--lime); }
+.package-card.recommended::before { content: 'РЕКОМЕНДОВАНО'; position: absolute; top: 18px; right: -30px; background: var(--lime); color: var(--bg-primary); font-size: 0.58rem; font-weight: 900; letter-spacing: 0.08em; padding: 4px 44px; transform: rotate(45deg); font-family: var(--font-heading); }
+.package-name { font-family: var(--font-heading); font-size: 1.2rem; font-weight: 800; color: var(--text-primary); margin-bottom: 4px; letter-spacing: -0.02em; }
+.package-price { font-family: var(--font-heading); font-size: 2.2rem; font-weight: 900; color: var(--lime); margin: 16px 0 2px; letter-spacing: -0.04em; }
+.package-price-from { font-family: var(--font-heading); font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 2px; }
+.package-period { font-size: 0.78rem; color: var(--text-muted); margin-bottom: 20px; }
+.package-features { list-style: none; padding: 0; }
+.package-features li { font-size: 0.84rem; color: var(--text-secondary); padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.03); display: flex; align-items: flex-start; gap: 8px; }
+.package-features li::before { content: '✓'; color: var(--lime); font-weight: 700; flex-shrink: 0; }
+
+.timeline-grid { display: flex; flex-direction: column; gap: 0; margin: 24px 0; }
+.timeline-item { display: flex; gap: 24px; padding: 0 0 32px; position: relative; }
+.timeline-item::before { content: ''; position: absolute; left: 19px; top: 40px; bottom: 0; width: 2px; background: linear-gradient(180deg, var(--lime), transparent); opacity: 0.3; }
+.timeline-item:last-child::before { display: none; }
+.timeline-dot { width: 40px; height: 40px; min-width: 40px; border-radius: 6px; background: var(--lime); display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 0.85rem; color: var(--bg-primary); flex-shrink: 0; font-family: var(--font-heading); }
+.timeline-content { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius); padding: 24px; flex: 1; }
+.timeline-content h4 { font-family: var(--font-heading); font-size: 1rem; font-weight: 700; color: var(--lime); margin-bottom: 12px; }
+.timeline-content ul { list-style: none; padding: 0; }
+.timeline-content li { font-size: 0.85rem; color: var(--text-secondary); padding: 4px 0; }
+.timeline-content li::before { content: '→'; color: var(--lime); margin-right: 8px; }
+
+.roi-highlight { background: rgba(200,255,62,0.04); border: 1px solid rgba(200,255,62,0.15); border-radius: var(--radius-lg); padding: 48px; margin: 40px 0; text-align: center; }
+.roi-number { font-family: var(--font-heading); font-size: 5rem; font-weight: 900; color: var(--lime); line-height: 1; margin-bottom: 8px; letter-spacing: -0.05em; }
+.roi-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--text-muted); margin-bottom: 16px; font-family: var(--font-heading); font-weight: 700; }
+.roi-desc { font-size: 1rem; color: var(--text-secondary); max-width: 600px; margin: 0 auto; }
+
+.projection-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 24px 0; }
+.projection-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 32px; position: relative; overflow: hidden; }
+.projection-card.a::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--red); }
+.projection-card.b::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--lime); }
+.projection-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 700; margin-bottom: 16px; font-family: var(--font-heading); }
+.projection-card.a .projection-label { color: var(--red); }
+.projection-card.b .projection-label { color: var(--lime); }
+.projection-metric { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.03); font-size: 0.88rem; }
+.projection-metric .pm-label { color: var(--text-secondary); }
+.projection-metric .pm-value { color: var(--text-primary); font-weight: 700; font-family: var(--font-heading); }
+
+/* AI SYSTEM SECTION */
+.pipeline-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; margin: 40px 0; position: relative; }
+.pipeline-step { background: var(--bg-card); border: 1px solid var(--border-subtle); padding: 28px 20px; text-align: center; position: relative; transition: var(--transition); }
+.pipeline-step:not(:last-child)::after { content: '→'; position: absolute; right: -12px; top: 50%; transform: translateY(-50%); color: var(--lime); font-size: 1.2rem; font-weight: 900; z-index: 2; }
+.pipeline-step:hover { border-color: var(--border); background: var(--bg-card-hover); }
+.pipeline-step-num { font-family: var(--font-heading); font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--lime); margin-bottom: 12px; }
+.pipeline-step-icon { font-size: 1.8rem; margin-bottom: 12px; display: block; }
+.pipeline-step-title { font-family: var(--font-heading); font-size: 0.82rem; font-weight: 700; color: var(--text-primary); margin-bottom: 6px; }
+.pipeline-step-desc { font-size: 0.75rem; color: var(--text-muted); line-height: 1.5; }
+
+.scale-numbers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 32px 0; }
+.scale-num-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius); padding: 24px; text-align: center; }
+.scale-num-value { font-family: var(--font-heading); font-size: 2.8rem; font-weight: 900; color: var(--lime); line-height: 1; letter-spacing: -0.05em; }
+.scale-num-label { font-size: 0.78rem; color: var(--text-muted); margin-top: 6px; font-family: var(--font-heading); font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; }
+
+/* CTA SECTION */
+.cta-box { background: var(--lime); border-radius: var(--radius-lg); padding: 60px; text-align: center; margin: 48px 0; }
+.cta-box h3 { font-family: var(--font-heading); font-size: 2rem; font-weight: 900; color: var(--bg-primary); margin-bottom: 16px; letter-spacing: -0.03em; }
+.cta-box p { font-size: 1rem; color: rgba(17,17,16,0.75); max-width: 540px; margin: 0 auto 32px; }
+.cta-btn { display: inline-block; padding: 16px 40px; background: var(--bg-primary); color: var(--lime); font-family: var(--font-heading); font-size: 0.85rem; font-weight: 800; text-decoration: none; border-radius: var(--radius); letter-spacing: 0.08em; text-transform: uppercase; transition: var(--transition); }
+.cta-btn:hover { background: #1A1A18; transform: translateY(-2px); }
+
+.footer { padding: 80px 0; text-align: center; border-top: 1px solid var(--border-subtle); }
+.footer-logo { font-family: var(--font-heading); font-size: 1.8rem; font-weight: 900; color: var(--text-primary); letter-spacing: -0.02em; margin-bottom: 16px; }
+.footer-logo span { color: var(--lime); }
+
+p.body-text { font-size: 0.92rem; color: var(--text-secondary); line-height: 1.8; margin-bottom: 16px; }
+h3.subsection { font-family: var(--font-heading); font-size: 1.2rem; font-weight: 700; color: var(--text-primary); margin: 40px 0 16px; letter-spacing: -0.02em; }
+
+@media (max-width: 768px) {
+  .container { padding: 0 16px; }
+  .sidebar-nav { display: none; }
+  .header h1 { font-size: 1.7rem; }
+  .section-title { font-size: 1.3rem; }
+  .section { padding: 50px 0; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 10px !important; }
+  .comparison { grid-template-columns: 1fr !important; }
+  .projection-grid { grid-template-columns: 1fr !important; }
+  .toc-grid { grid-template-columns: 1fr !important; }
+  .swot-grid { grid-template-columns: 1fr !important; }
+  .package-grid { grid-template-columns: 1fr !important; }
+  .pipeline-grid { grid-template-columns: 1fr !important; }
+  .scale-numbers { grid-template-columns: repeat(2, 1fr) !important; }
+  .cta-box { padding: 40px 24px; }
+}
+@media (max-width: 480px) {
+  .stats-grid { grid-template-columns: 1fr !important; }
+  .header h1 { font-size: 1.4rem; }
+}
+/* VIDEO CARDS for Niche Pulse */
+.video-card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; margin: 24px 0; }
+.video-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); overflow: hidden; transition: var(--transition); position: relative; }
+.video-card:hover { border-color: var(--border); transform: translateY(-3px); box-shadow: var(--shadow-lime); }
+.video-card .vc-thumb { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; background: var(--bg-secondary); }
+.video-card .vc-badge { position: absolute; top: 12px; left: 12px; font-size: 0.6rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; padding: 3px 10px; border-radius: 3px; font-family: var(--font-heading); }
+.video-card .vc-badge.shorts { background: var(--red); color: #fff; }
+.video-card .vc-badge.longform { background: var(--blue); color: #fff; }
+.video-card .vc-body { padding: 16px 18px; }
+.video-card .vc-title { font-family: var(--font-heading); font-size: 0.88rem; font-weight: 700; color: var(--text-primary); margin-bottom: 6px; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.video-card .vc-channel { font-size: 0.75rem; color: var(--text-muted); margin-bottom: 8px; }
+.video-card .vc-stats { display: flex; gap: 14px; font-size: 0.72rem; color: var(--text-muted); font-family: var(--font-heading); font-weight: 600; }
+.video-card .vc-stats span { display: flex; align-items: center; gap: 4px; }
+.video-card .vc-stats .views { color: var(--lime); }
+.video-card .vc-stats .outlier { color: var(--orange); }
+.video-card a.vc-link { display: block; padding: 10px 18px; border-top: 1px solid var(--border-subtle); font-size: 0.75rem; color: var(--lime); text-decoration: none; font-weight: 700; font-family: var(--font-heading); text-transform: uppercase; letter-spacing: 0.06em; transition: var(--transition); }
+.video-card a.vc-link:hover { background: rgba(200,255,62,0.06); }
+.vc-lang { position: absolute; top: 12px; right: 12px; font-size: 0.58rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; padding: 3px 8px; border-radius: 3px; font-family: var(--font-heading); }
+.vc-lang.lang-en { background: rgba(74,144,217,0.85); color: #fff; }
+.vc-lang.lang-ua { background: rgba(255,215,0,0.9); color: #111; }
+.pulse-category { margin-bottom: 40px; }
+.pulse-category h3.subsection { display: flex; align-items: center; gap: 10px; }
+.pulse-category .pulse-tag { font-size: 0.6rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; padding: 3px 10px; border-radius: 3px; font-family: var(--font-heading); }
+.pulse-tag.shorts-tag { background: rgba(239,68,68,0.12); color: var(--red); }
+.pulse-tag.longform-tag { background: rgba(74,144,217,0.12); color: var(--blue-light); }
+
+/* IDEA CARDS */
+.idea-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; margin: 24px 0; }
+.idea-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 24px; transition: var(--transition); }
+.idea-card:hover { border-color: var(--border); transform: translateY(-2px); }
+.idea-card .idea-num { font-family: var(--font-heading); font-size: 0.65rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; color: var(--lime); opacity: 0.6; margin-bottom: 8px; }
+.idea-card .idea-title { font-family: var(--font-heading); font-size: 0.95rem; font-weight: 700; color: var(--text-primary); margin-bottom: 6px; line-height: 1.4; }
+.idea-card .idea-meta { font-size: 0.78rem; color: var(--text-muted); margin-bottom: 8px; }
+.idea-card .idea-desc { font-size: 0.83rem; color: var(--text-secondary); line-height: 1.6; }
+
+/* COMPETITOR THUMBNAILS */
+.competitor-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; margin: 24px 0; }
+.competitor-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); overflow: hidden; transition: var(--transition); }
+.competitor-card:hover { border-color: var(--border); transform: translateY(-3px); }
+.competitor-card .comp-header { padding: 20px; border-bottom: 1px solid var(--border-subtle); }
+.competitor-card .comp-name { font-family: var(--font-heading); font-size: 1.1rem; font-weight: 800; color: var(--text-primary); margin-bottom: 4px; }
+.competitor-card .comp-stats { font-size: 0.78rem; color: var(--text-muted); }
+.competitor-card .comp-video { padding: 16px; }
+.competitor-card .comp-thumb { width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: var(--radius); margin-bottom: 8px; background: var(--bg-secondary); }
+.competitor-card .comp-video-title { font-size: 0.82rem; color: var(--text-secondary); line-height: 1.4; }
+.competitor-card .comp-video-views { font-family: var(--font-heading); font-size: 0.75rem; font-weight: 700; color: var(--lime); margin-top: 4px; }
+
+@media (max-width: 768px) {
+  .video-card-grid { grid-template-columns: 1fr !important; }
+  .idea-grid { grid-template-columns: 1fr !important; }
+  .competitor-grid { grid-template-columns: 1fr !important; }
+}
+@media print {
+  .sidebar-nav, .back-to-top, .progress-bar { display: none; }
+  .section { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<nav class="sidebar-nav">
+  <a href="#header" data-tooltip="Початок">01</a>
+  <a href="#s1" data-tooltip="Компанія">02</a>
+  <a href="#s2" data-tooltip="YouTube">03</a>
+  <a href="#s3" data-tooltip="Соцмережі">04</a>
+  <a href="#s4" data-tooltip="Контент">05</a>
+  <a href="#s5" data-tooltip="Конкуренти">06</a>
+  <a href="#s6" data-tooltip="AI Video">07</a>
+  <a href="#s7" data-tooltip="Пакети">08</a>
+  <a href="#s8" data-tooltip="ROI">09</a>
+  <a href="#s9" data-tooltip="SWOT">10</a>
+  <a href="#s10" data-tooltip="90 днів">11</a>
+  <a href="#s11" data-tooltip="AI Система">12</a>
+  <a href="#s13" data-tooltip="Niche Pulse">13</a>
+  <a href="#s14" data-tooltip="10 Ідей">14</a>
+  <a href="#s15" data-tooltip="Конкуренти+">15</a>
+  <a href="#s16" data-tooltip="Досвід">16</a>
+  <a href="#s12" data-tooltip="Наступний крок">17</a>
+</nav>
+
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<!-- HEADER -->
+<header class="header" id="header">
+  <div class="container">
+    <div class="header-logo">BH<span>.</span>■</div>
+    <h1>YouTube & AI Video Audit<br><em>Медична Мережа «Добробут»</em></h1>
+    <p class="subtitle">#1 приватна медична мережа України — аналіз відео-присутності та AI-можливостей</p>
+    <p class="date">26 березня 2026 &nbsp;·&nbsp; Spec Work / Pre-Sales Research</p>
+    <div class="header-divider"></div>
+    <span class="confidential">Конфіденційно · Підготовлено BH Agency</span>
+
+    <div style="margin-top:60px;">
+      <div class="stats-grid" style="grid-template-columns: repeat(4, 1fr); max-width: 900px; margin: 0 auto;">
+        <div class="stat-card">
+          <span class="stat-icon">🏥</span>
+          <div class="stat-value">4.4 млрд</div>
+          <div class="stat-label">Виручка 2025 (грн)</div>
+          <div class="stat-sublabel">+26% рік до року</div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-icon">👨‍⚕️</span>
+          <div class="stat-value">1,600</div>
+          <div class="stat-label">Лікарів у мережі</div>
+          <div class="stat-sublabel">75+ спеціальностей</div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-icon">📺</span>
+          <div class="stat-value">3,890</div>
+          <div class="stat-label">YouTube підписників</div>
+          <div class="stat-sublabel">Канал мертвий 1 рік</div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-icon">⚠️</span>
+          <div class="stat-value">~500</div>
+          <div class="stat-label">Переглядів/місяць</div>
+          <div class="stat-sublabel">При потенціалі 500K+</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- TABLE OF CONTENTS -->
+<div class="container">
+  <div class="toc">
+    <h2>Зміст аудиту</h2>
+    <div class="toc-grid">
+      <a href="#s1" class="toc-item"><span class="toc-num">01</span><span class="toc-label">Компанія «Добробут» — огляд</span></a>
+      <a href="#s2" class="toc-item"><span class="toc-num">02</span><span class="toc-label">YouTube — поточний стан</span></a>
+      <a href="#s3" class="toc-item"><span class="toc-num">03</span><span class="toc-label">Соціальні мережі — повний аналіз</span></a>
+      <a href="#s4" class="toc-item"><span class="toc-num">04</span><span class="toc-label">Контент-стратегія — аналіз</span></a>
+      <a href="#s5" class="toc-item"><span class="toc-num">05</span><span class="toc-label">Конкурентний аналіз</span></a>
+      <a href="#s6" class="toc-item"><span class="toc-num">06</span><span class="toc-label">AI Video — можливості для клініки</span></a>
+      <a href="#s7" class="toc-item"><span class="toc-num">07</span><span class="toc-label">Пропозиція BH Agency — пакети</span></a>
+      <a href="#s8" class="toc-item"><span class="toc-num">08</span><span class="toc-label">ROI розрахунок</span></a>
+      <a href="#s9" class="toc-item"><span class="toc-num">09</span><span class="toc-label">SWOT-аналіз</span></a>
+      <a href="#s10" class="toc-item"><span class="toc-num">10</span><span class="toc-label">План запуску — перші 90 днів</span></a>
+      <a href="#s11" class="toc-item"><span class="toc-num">11</span><span class="toc-label">AI Content System — як будуємо</span></a>
+      <a href="#s13" class="toc-item"><span class="toc-num">12</span><span class="toc-label">Niche Pulse Check — що вірусить у медичному YouTube</span></a>
+      <a href="#s14" class="toc-item"><span class="toc-num">13</span><span class="toc-label">10 готових відео-ідей для Добробуту</span></a>
+      <a href="#s15" class="toc-item"><span class="toc-num">14</span><span class="toc-label">Конкурентна розвідка — YouTube</span></a>
+      <a href="#s16" class="toc-item"><span class="toc-num">15</span><span class="toc-label">Попередній досвід команди</span></a>
+      <a href="#s12" class="toc-item"><span class="toc-num">16</span><span class="toc-label">Чому зараз · Наступний крок</span></a>
+    </div>
+  </div>
+
+  <!-- SECTION 1: COMPANY -->
+  <section class="section" id="s1">
+    <div class="section-header">
+      <div class="section-num">01</div>
+      <h2 class="section-title">Компанія «Добробут» — огляд</h2>
+    </div>
+    <p class="body-text">Медична Мережа «Добробут» — найбільша приватна медична мережа України. Заснована 1999 року, компанія демонструє стабільне зростання навіть в умовах воєнного часу. Виручка 2025 року — 4,4 млрд грн (+26% рік до року). Це компанія з бюджетом, що дозволяє серйозні маркетингові інвестиції.</p>
+    <div class="stats-grid">
+      <div class="stat-card"><span class="stat-icon">💰</span><div class="stat-value">4.4 млрд</div><div class="stat-label">Виручка 2025 (грн)</div><div class="stat-sublabel">~$107 млн USD</div></div>
+      <div class="stat-card"><span class="stat-icon">📈</span><div class="stat-value">+26%</div><div class="stat-label">Зростання YoY</div><div class="stat-sublabel">Бізнес на підйомі</div></div>
+      <div class="stat-card"><span class="stat-icon">🏥</span><div class="stat-value">20</div><div class="stat-label">Клінік та лікарень</div><div class="stat-sublabel">18 поліклінік + 2 стаціонари</div></div>
+      <div class="stat-card"><span class="stat-icon">👥</span><div class="stat-value">3,500</div><div class="stat-label">Працівників</div><div class="stat-sublabel">1,600 лікарів</div></div>
+      <div class="stat-card"><span class="stat-icon">🩺</span><div class="stat-value">75+</div><div class="stat-label">Спеціальностей</div><div class="stat-sublabel">Повний спектр медицини</div></div>
+      <div class="stat-card"><span class="stat-icon">🚑</span><div class="stat-value">5288</div><div class="stat-label">Власна швидка</div><div class="stat-sublabel">Унікальний бренд-актив</div></div>
+    </div>
+    <h3 class="subsection">Портфель брендів Добробуту</h3>
+    <div class="data-table-wrapper">
+      <table class="data-table">
+        <thead><tr><th>Бренд</th><th>Напрямок</th><th>Instagram</th><th>Статус</th></tr></thead>
+        <tbody>
+          <tr><td>@dobrobut.mc</td><td>Головний (поліклініки, стаціонари)</td><td>26,000 підп.</td><td><span class="badge badge-green">Активний</span></td></tr>
+          <tr><td>@dobrobut.dental.clinic</td><td>Стоматологія</td><td>Окремий акаунт</td><td><span class="badge badge-gold">Помірний</span></td></tr>
+          <tr><td>@dobrobut.beauty</td><td>Косметологія</td><td>Окремий акаунт</td><td><span class="badge badge-gold">Помірний</span></td></tr>
+          <tr><td>@dobrobut_foundation</td><td>Благодійний фонд</td><td>Окремий акаунт</td><td><span class="badge badge-blue">Активний</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="key-finding">
+      <div class="key-finding-label">◆ Ключовий факт для pitch</div>
+      <p><strong>Добробут — #1 приватна медична мережа України</strong> з виручкою $107 млн. Компанія зростає на 26% щороку. Широкий портфель брендів потребує системного контенту. Бюджет є. Системи немає.</p>
+    </div>
+  </section>
+
+  <!-- SECTION 2: YOUTUBE -->
+  <section class="section" id="s2">
+    <div class="section-header">
+      <div class="section-num">02</div>
+      <h2 class="section-title">YouTube — поточний стан</h2>
+    </div>
+    <p class="body-text">Канал <strong style="color:var(--text-primary);">@MCDobrobut</strong> — офіційний YouTube Добробуту. 4,1 млн загальних переглядів свідчать про певну SEO-вагу. Але останнє відео — більше року тому. Канал фактично мертвий.</p>
+    <div class="insight-grid">
+      <div class="insight-card critical"><span class="insight-icon">🔴</span><div class="insight-stat">1 рік</div><div class="insight-title">Без жодного відео</div><div class="insight-desc">YouTube алгоритм штрафує неактивні канали. Після паузи 6+ місяців канал фактично починає з нуля за алгоритмом.</div></div>
+      <div class="insight-card critical"><span class="insight-icon">📊</span><div class="insight-stat">~500</div><div class="insight-title">Переглядів на місяць</div><div class="insight-desc">Для мережі з виручкою 4,4 млрд грн — менше ніж 0.01% потенціалу. Мертвий канал = нульова органічна видимість.</div></div>
+      <div class="insight-card warning"><span class="insight-icon">📝</span><div class="insight-stat">118</div><div class="insight-title">Відео за 10+ років</div><div class="insight-desc">Середня частота: ~1 відео на місяць за весь час існування. Для 75+ спеціальностей і 1,600 лікарів — катастрофічно мало.</div></div>
+      <div class="insight-card opportunity"><span class="insight-icon">✅</span><div class="insight-stat">4.1 млн</div><div class="insight-title">Загальних переглядів</div><div class="insight-desc">Є збережена SEO-вага каналу. 3,890 підписників — не нуль. Педіатричний контент показує 5,300–5,800 переглядів — є з чим працювати.</div></div>
+    </div>
+    <h3 class="subsection">Останні відео — всі 1 рік тому</h3>
+    <div class="data-table-wrapper">
+      <table class="data-table">
+        <thead><tr><th>Назва відео</th><th>Перегляди</th><th>Дата</th><th>Тип</th></tr></thead>
+        <tbody>
+          <tr><td>Продовжуй життя! Поступайся дорогою швидкій!</td><td>952 / 2,200</td><td>~1 рік тому</td><td><span class="badge badge-orange">Branded</span></td></tr>
+          <tr class="highlight-row"><td>Перший рік життя малюка</td><td>5,300</td><td>~1 рік тому</td><td><span class="badge badge-green">Help</span></td></tr>
+          <tr><td>Диалоги о детской коже</td><td>891</td><td>~1 рік тому</td><td><span class="badge badge-red">Рос. мова</span></td></tr>
+          <tr class="highlight-row"><td>Основи гігієни хлопчиків</td><td>5,800</td><td>~1 рік тому</td><td><span class="badge badge-green">Help</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="comparison">
+      <div class="comparison-box current">
+        <div class="comparison-label">Зараз (без BH Agency)</div>
+        <div class="projection-metric"><span class="pm-label">Підписники</span><span class="pm-value" style="color:var(--red);">3,890</span></div>
+        <div class="projection-metric"><span class="pm-label">Відео/місяць</span><span class="pm-value" style="color:var(--red);">0</span></div>
+        <div class="projection-metric"><span class="pm-label">Перегляди/місяць</span><span class="pm-value" style="color:var(--red);">~500</span></div>
+        <div class="projection-metric"><span class="pm-label">Shorts</span><span class="pm-value" style="color:var(--red);">0</span></div>
+        <div class="projection-metric"><span class="pm-label">Ліди з YouTube</span><span class="pm-value" style="color:var(--red);">0</span></div>
+      </div>
+      <div class="comparison-box ideal">
+        <div class="comparison-label">Через 12 місяців з BH Agency</div>
+        <div class="projection-metric"><span class="pm-label">Підписники</span><span class="pm-value" style="color:var(--lime);">25,000–50,000</span></div>
+        <div class="projection-metric"><span class="pm-label">Відео/місяць</span><span class="pm-value" style="color:var(--lime);">48</span></div>
+        <div class="projection-metric"><span class="pm-label">Перегляди/місяць</span><span class="pm-value" style="color:var(--lime);">300K–500K</span></div>
+        <div class="projection-metric"><span class="pm-label">Shorts</span><span class="pm-value" style="color:var(--lime);">20/міс</span></div>
+        <div class="projection-metric"><span class="pm-label">Органічні ліди</span><span class="pm-value" style="color:var(--lime);">150–300/міс</span></div>
+      </div>
+    </div>
+    <div class="callout red"><h4>Головний висновок</h4><p>Канал фактично мертвий вже рік. Компанія з виручкою 4,4 млрд грн має YouTube-присутність на рівні маленького блогера. Це — масивний розрив і масивна можливість.</p></div>
+  </section>
+
+  <!-- SECTION 3: SOCIAL MEDIA -->
+  <section class="section" id="s3">
+    <div class="section-header">
+      <div class="section-num">03</div>
+      <h2 class="section-title">Соціальні мережі — повний аналіз</h2>
+    </div>
+    <div class="bar-chart">
+      <div class="bar-row"><span class="bar-label">Facebook (@MCDobrobut)</span><div class="bar-track"><div class="bar-fill gold animate-bar" style="--target-width: 64%;">62,680</div></div><span class="bar-percent">62.7К</span></div>
+      <div class="bar-row"><span class="bar-label">Instagram (@dobrobut.mc)</span><div class="bar-track"><div class="bar-fill blue animate-bar" style="--target-width: 26%;">26,000</div></div><span class="bar-percent">26К</span></div>
+      <div class="bar-row"><span class="bar-label">LinkedIn</span><div class="bar-track"><div class="bar-fill purple animate-bar" style="--target-width: 5%;">~5,000</div></div><span class="bar-percent">~5К</span></div>
+      <div class="bar-row"><span class="bar-label">YouTube (@MCDobrobut)</span><div class="bar-track"><div class="bar-fill red animate-bar" style="--target-width: 4%;">3,890</div></div><span class="bar-percent">3.9К</span></div>
+      <div class="bar-row"><span class="bar-label">TikTok</span><div class="bar-track"><div class="bar-fill red animate-bar" style="--target-width: 0%;">0</div></div><span class="bar-percent">0</span></div>
+      <div class="bar-row"><span class="bar-label">Telegram (контент-канал)</span><div class="bar-track"><div class="bar-fill red animate-bar" style="--target-width: 0%;">0</div></div><span class="bar-percent">0</span></div>
+    </div>
+    <div class="data-table-wrapper">
+      <table class="data-table">
+        <thead><tr><th>Платформа</th><th>Підписники</th><th>Активність</th><th>Відео-контент</th><th>Оцінка</th></tr></thead>
+        <tbody>
+          <tr><td>Instagram</td><td>26,000</td><td>Активний</td><td>Є Reels</td><td><span class="badge badge-gold">⭐⭐⭐</span></td></tr>
+          <tr><td>Facebook</td><td>62,680</td><td>Активний</td><td>Мало відео</td><td><span class="badge badge-gold">⭐⭐⭐</span></td></tr>
+          <tr><td>YouTube</td><td>3,890</td><td style="color:var(--red);">МЕРТВИЙ</td><td>0 за рік</td><td><span class="badge badge-red">⭐</span></td></tr>
+          <tr><td>TikTok</td><td>0</td><td style="color:var(--red);">Не існує</td><td>0</td><td><span class="badge badge-red">⭐</span></td></tr>
+          <tr><td>Telegram</td><td>0 (канал)</td><td style="color:var(--red);">Без каналу</td><td>0</td><td><span class="badge badge-red">⭐</span></td></tr>
+          <tr><td>LinkedIn</td><td>~5,000+</td><td>Слабка</td><td>0</td><td><span class="badge badge-blue">⭐⭐</span></td></tr>
+          <tr class="highlight-row"><td><strong>Загалом</strong></td><td><strong>~97,500</strong></td><td>Нерівномірна</td><td>Критично мало</td><td><span class="badge badge-red">⭐⭐</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="key-finding">
+      <div class="key-finding-label">◆ Ключовий інсайт</div>
+      <p>Добробут має пристойну базу в Instagram та Facebook (~89К), але <strong>повністю ігнорує відео-платформи</strong>. YouTube мертвий, TikTok не існує. Для компанії з виручкою 4,4 млрд грн загальне охоплення ~97К — це в 10–20 разів менше потенціалу.</p>
+    </div>
+  </section>
+
+  <!-- SECTION 4: CONTENT STRATEGY -->
+  <section class="section" id="s4">
+    <div class="section-header">
+      <div class="section-num">04</div>
+      <h2 class="section-title">Контент-стратегія — аналіз</h2>
+    </div>
+    <p class="body-text">Добробут будує контент-стратегію виключно на <strong style="color:var(--text-primary);">текстово-фото контенті</strong>. В 2026 році це — стратегія 2018 року.</p>
+    <div class="data-table-wrapper">
+      <table class="data-table">
+        <thead><tr><th>Тип контенту</th><th>Платформа</th><th>Частота</th><th>Пріоритет</th></tr></thead>
+        <tbody>
+          <tr><td>YouTube Help-контент</td><td>YouTube</td><td style="color:var(--red);">ВІДСУТНІЙ</td><td><span class="badge badge-red">Критичний</span></td></tr>
+          <tr><td>YouTube Shorts</td><td>YouTube, TikTok, Reels</td><td style="color:var(--red);">0</td><td><span class="badge badge-red">Критичний</span></td></tr>
+          <tr><td>Знайомство з лікарями</td><td>Всі платформи</td><td style="color:var(--red);">0</td><td><span class="badge badge-red">Критичний</span></td></tr>
+          <tr><td>Відео-відгуки пацієнтів</td><td>Всі платформи</td><td style="color:var(--red);">0</td><td><span class="badge badge-red">Критичний</span></td></tr>
+          <tr><td>Пояснювальні відео</td><td>YouTube, сайт</td><td style="color:var(--red);">0</td><td><span class="badge badge-red">Критичний</span></td></tr>
+          <tr><td>TikTok контент</td><td>TikTok</td><td style="color:var(--red);">Не існує</td><td><span class="badge badge-orange">Важливий</span></td></tr>
+          <tr><td>Відео-тури по клініках</td><td>YouTube, Reels</td><td style="color:var(--red);">0</td><td><span class="badge badge-orange">Важливий</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3 class="subsection">Hub / Help / Hero аналіз (Google Framework)</h3>
+    <div class="insight-grid">
+      <div class="insight-card critical"><span class="insight-icon">🔵</span><div class="insight-title">Hub — регулярний серійний контент</div><div class="insight-desc" style="color:var(--red);">❌ Немає жодної серії на YouTube.<br><br><span style="color:var(--text-secondary);">Потенціал: «Лікар Добробуту пояснює», «Педіатр відповідає». Частота: 2–4 відео/тиждень.</span></div></div>
+      <div class="insight-card critical"><span class="insight-icon">🟢</span><div class="insight-title">Help — SEO-контент на запити</div><div class="insight-desc" style="color:var(--red);">❌ Повна відсутність на YouTube.<br><br><span style="color:var(--text-secondary);">Потенціал: «як знизити тиск» — 90К пошуків/міс, «болить голова що робити» — 60К, «симптоми апендициту» — 40К.</span></div></div>
+      <div class="insight-card warning"><span class="insight-icon">🟡</span><div class="insight-title">Hero — flagship контент</div><div class="insight-desc" style="color:var(--red);">❌ Немає.<br><br><span style="color:var(--text-secondary);">Потенціал: «Як працює швидка 5288», «Ми врятували 10,000 життів — історія Добробуту».</span></div></div>
+    </div>
+    <div class="callout"><h4>ТОП пошукові запити з SEO-потенціалом для Добробуту</h4><ul><li>«як знизити тиск» — 90К+ пошуків/місяць</li><li>«болить голова що робити» — 60К+</li><li>«симптоми апендициту» — 40К+</li><li>«цукровий діабет симптоми» — 35К+</li><li>«вакцинація дітей графік» — 25К+</li><li>«лікар гінеколог Київ» — 30К+</li><li>«як підготуватися до КТ» — 20К+</li></ul></div>
+  </section>
+
+  <!-- SECTION 5: COMPETITORS -->
+  <section class="section" id="s5">
+    <div class="section-header">
+      <div class="section-num">05</div>
+      <h2 class="section-title">Конкурентний аналіз — відеоприсутність</h2>
+    </div>
+    <div class="data-table-wrapper">
+      <table class="data-table">
+        <thead><tr><th>Компанія</th><th>YouTube</th><th>Instagram</th><th>Відео-стратегія</th><th>Загальна оцінка</th></tr></thead>
+        <tbody>
+          <tr><td><strong style="color:var(--lime);">ОН Клінік</strong></td><td><span class="badge badge-green">Активний</span></td><td style="color:var(--green);">50,000 підп.</td><td>Shorts + лікарі</td><td><span class="badge badge-green">ЛІДЕР</span></td></tr>
+          <tr class="highlight-row"><td><strong>Добробут</strong></td><td><span class="badge badge-red">МЕРТВИЙ</span></td><td>26,000 підп.</td><td>Відсутня</td><td><span class="badge badge-red">ВІДСТАЄ</span></td></tr>
+          <tr><td>INTO-SANA</td><td><span class="badge badge-gold">Помірний</span></td><td>~15,000</td><td>Лікарі говорять</td><td><span class="badge badge-gold">СЕРЕДНЄ</span></td></tr>
+          <tr><td>Клініка Бориса</td><td><span class="badge badge-orange">Слабкий</span></td><td>~10,000</td><td>Корпоративна</td><td><span class="badge badge-orange">СЛАБКО</span></td></tr>
+          <tr><td>DOC.UA</td><td><span class="badge badge-red">Слабкий</span></td><td>29,000</td><td>Слабка</td><td><span class="badge badge-orange">СЛАБКО</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout red"><h4>Критичний інсайт: ОН Клінік обганяє Добробут при меншій виручці</h4><p>ОН Клінік — МЕНША компанія за виручкою (~1–2 млрд грн), але ВДВІЧІ більша за digital-присутністю. Instagram 50К проти 26К. YouTube активний проти мертвого. Добробут програє менш потужному конкуренту в онлайн-просторі.</p></div>
+    <div class="key-finding">
+      <div class="key-finding-label">◆ Стратегічний висновок</div>
+      <p>ОН Клінік єдиний серйозний гравець у відео серед приватних клінік України. Добробут — <strong>#1 за бізнес-метриками, але #4–5 за digital-присутністю.</strong> Вікно для перехоплення лідерства: 6–12 місяців.</p>
+    </div>
+  </section>
+
+  <!-- SECTION 6: AI VIDEO -->
+  <section class="section" id="s6">
+    <div class="section-header">
+      <div class="section-num">06</div>
+      <h2 class="section-title">AI Video — можливості для клініки</h2>
+    </div>
+    <p class="body-text">AI Video відкриває для Добробуту можливість масштабного виробництва контенту за 5–10% вартості традиційної зйомки. 1,600 лікарів і 75+ спеціальностей — це тисячі потенційних відео.</p>
+    <div class="priority-list">
+      <div class="priority-item">
+        <div class="priority-num">01</div>
+        <div class="priority-content">
+          <h4>Faceless Explainers — медичні пояснювальні відео</h4>
+          <p>AI-відео 3–7 хвилин з медичними поясненнями. Анімації, інфографіка, AI voice-over. 75 спеціальностей × 5 відео = 375 відео мінімум. Кожне — SEO-актив що працює роками.</p>
+          <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;"><span class="badge badge-gold">від $35/відео</span><span class="badge badge-green">vs від $500 традиційна зйомка</span><span class="badge badge-blue">375+ відео потенціал</span></div>
+        </div>
+      </div>
+      <div class="priority-item">
+        <div class="priority-num">02</div>
+        <div class="priority-content">
+          <h4>Doctor Introduction Videos — знайомство з лікарями</h4>
+          <p>AI-відео 60–90 сек де лікар «представляється» пацієнту. Фото лікаря + AI voice + текст. Відео на сторінці лікаря збільшує конверсію в запис на 35–60%. 1,600 лікарів = 1,600 потенційних відео.</p>
+          <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;"><span class="badge badge-gold">від $35/відео (AI talking head)</span><span class="badge badge-green">Фаза 1: 50 лікарів</span><span class="badge badge-red">Традиційна зйомка: від $300/лікаря</span></div>
+        </div>
+      </div>
+      <div class="priority-item">
+        <div class="priority-num">03</div>
+        <div class="priority-content">
+          <h4>Patient Testimonial Videos — відео-відгуки пацієнтів</h4>
+          <p>AI-оформлені відео з реальними відгуками. Текст відгуку + AI voice + візуалізація. Відгуки — #1 фактор вибору клініки (72% пацієнтів, MGMA 2024). У Добробуту вже є текстові відгуки на сайті — їх потрібно ВІЗУАЛІЗУВАТИ.</p>
+          <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;"><span class="badge badge-gold">від $70/відео</span><span class="badge badge-blue">20–30 відео/місяць</span></div>
+        </div>
+      </div>
+      <div class="priority-item">
+        <div class="priority-num">04</div>
+        <div class="priority-content">
+          <h4>Procedure Explainer Videos — як проходить процедура</h4>
+          <p>AI-відео 2–5 хвилин що пояснюють медичну процедуру. Страх перед процедурою — #1 бар'єр для запису (43% пацієнтів відкладають через страх). Відео знімає тривогу → збільшує конверсію. 75+ спеціальностей × 3–5 процедур = 225–375 відео.</p>
+          <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;"><span class="badge badge-gold">від $50/відео</span><span class="badge badge-blue">225–375 відео потенціал</span></div>
+        </div>
+      </div>
+      <div class="priority-item">
+        <div class="priority-num">05</div>
+        <div class="priority-content">
+          <h4>Shorts Factory — конвеєр коротких відео</h4>
+          <p>AI-конвеєр 15–60 сек відео для YouTube Shorts, Instagram Reels, TikTok. Медичні факти, Міф vs Правда, Порада лікаря. Crossposting: YouTube Shorts → Instagram Reels → TikTok → Facebook Reels = 4x охоплення.</p>
+          <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;"><span class="badge badge-gold">від $35/відео</span><span class="badge badge-blue">40–60 Shorts/місяць</span><span class="badge badge-green">4x охоплення через кросспостинг</span></div>
+        </div>
+      </div>
+      <div class="priority-item">
+        <div class="priority-num">06</div>
+        <div class="priority-content">
+          <h4>Серія «Швидка 5288» — унікальний branded content</h4>
+          <p>Добробут має ВЛАСНУ швидку допомогу (номер 5288) — це потужний бренд-актив, якого немає у жодного конкурента. «День з бригадою швидкої 5288», «5 ситуацій коли НЕГАЙНО дзвоніть 5288».</p>
+          <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;"><span class="badge badge-gold">Унікальна ніша</span><span class="badge badge-green">Вірусний потенціал</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 7: PACKAGES -->
+  <section class="section" id="s7">
+    <div class="section-header">
+      <div class="section-num">07</div>
+      <h2 class="section-title">Пропозиція BH Agency — пакети</h2>
+    </div>
+    <div class="key-finding" style="margin-bottom:40px;">
+      <div class="key-finding-label">◆ Стратегічна мета</div>
+      <p>Зробити Добробут <strong>#1 медичним YouTube в Україні за 6 місяців</strong></p>
+    </div>
+    <h3 class="subsection">YouTube Growth — управління каналом</h3>
+    <div class="package-grid">
+      <div class="package-card">
+        <div class="package-name">СТАРТ</div>
+        <div style="font-size:0.72rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:8px;font-family:var(--font-heading);font-weight:700;">YouTube Growth</div>
+        <div class="package-price">$650</div>
+        <div class="package-period">/ місяць · мін. 3 місяці</div>
+        <ul class="package-features">
+          <li>Контент-стратегія Hub/Help/Hero</li>
+          <li>4 довгих AI відео (8–15 хв) / місяць</li>
+          <li>8 YouTube Shorts / місяць</li>
+          <li>SEO-оптимізація кожного відео</li>
+          <li>Базова аналітика щомісячна</li>
+          <li>Налаштування каналу (бонус місяць 1)</li>
+        </ul>
+        <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--border-subtle);font-size:0.82rem;color:var(--text-muted);">Ціль: 5,000 підп. за 6 міс</div>
+      </div>
+      <div class="package-card">
+        <div class="package-name">РІСТ</div>
+        <div style="font-size:0.72rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:8px;font-family:var(--font-heading);font-weight:700;">YouTube Growth</div>
+        <div class="package-price">$1,200</div>
+        <div class="package-period">/ місяць · мін. 3 місяці</div>
+        <ul class="package-features">
+          <li>Контент-стратегія Hub/Help/Hero (повна)</li>
+          <li>8 довгих AI відео (8–15 хв) / місяць</li>
+          <li>20 YouTube Shorts / місяць</li>
+          <li>Обкладинки A/B тестування</li>
+          <li>SEO-оптимізація кожного відео</li>
+          <li>Аналітика щомісячна</li>
+          <li>Ведення ком'юніті</li>
+          <li>Налаштування каналу (бонус місяць 1)</li>
+        </ul>
+        <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--border-subtle);font-size:0.82rem;color:var(--text-muted);">Ціль: 10,000 підп. за 6 міс, 50K перегл./міс</div>
+      </div>
+      <div class="package-card recommended">
+        <div class="package-name">СИСТЕМА</div>
+        <div style="font-size:0.72rem;color:var(--lime);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:8px;font-family:var(--font-heading);font-weight:700;">YouTube Growth + AI Video</div>
+        <div class="package-price">$2,000</div>
+        <div class="package-period">/ місяць · мін. 3 місяці</div>
+        <ul class="package-features">
+          <li>8 довгих AI відео / місяць</li>
+          <li>20 YouTube Shorts / місяць</li>
+          <li>8 AI Faceless Explainers</li>
+          <li>5 Doctor Intro Videos</li>
+          <li>4 Patient Testimonials</li>
+          <li>3 Procedure Explainers</li>
+          <li><strong>48 одиниць контенту / місяць</strong></li>
+          <li>Повна стратегія + аналітика</li>
+        </ul>
+        <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--border-subtle);font-size:0.82rem;color:var(--green);">Максимальний ROI для Добробуту</div>
+      </div>
+    </div>
+
+    <h3 class="subsection">Довгі AI відео <span style="font-size:0.75rem;color:var(--text-muted);font-weight:400;">(YouTube — AI Video пакет)</span></h3>
+    <div class="package-grid">
+      <div class="package-card">
+        <div class="package-name">AI СТАРТ</div>
+        <div style="font-size:0.72rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:8px;font-family:var(--font-heading);font-weight:700;">AI Video Production</div>
+        <div class="package-price-from">від</div>
+        <div class="package-price">$350</div>
+        <div class="package-period">/ місяць</div>
+        <ul class="package-features">
+          <li>5 AI-відео / місяць</li>
+          <li>Faceless Explainers або Doctor Intros</li>
+          <li>Сценарій + озвучка включені</li>
+        </ul>
+      </div>
+      <div class="package-card">
+        <div class="package-name">AI РІСТ</div>
+        <div style="font-size:0.72rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:8px;font-family:var(--font-heading);font-weight:700;">AI Video Production</div>
+        <div class="package-price-from">від</div>
+        <div class="package-price">$700</div>
+        <div class="package-period">/ місяць</div>
+        <ul class="package-features">
+          <li>15 AI-відео / місяць</li>
+          <li>Mix: Explainers + Doctor Intros + Testimonials</li>
+          <li>Контент-план щомісячний</li>
+          <li>Сценарій + озвучка + монтаж</li>
+        </ul>
+      </div>
+      <div class="package-card">
+        <div class="package-name">AI СИСТЕМА</div>
+        <div style="font-size:0.72rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:8px;font-family:var(--font-heading);font-weight:700;">AI Video Production</div>
+        <div class="package-price-from">від</div>
+        <div class="package-price">$1,050</div>
+        <div class="package-period">/ місяць</div>
+        <ul class="package-features">
+          <li>30 AI-відео / місяць</li>
+          <li>Повний мікс усіх форматів</li>
+          <li>Procedure Explainers включені</li>
+          <li>Щомісячна оптимізація</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="subsection">Портфоліо AI-відео: вартість за штуку</h3>
+    <div class="data-table-wrapper">
+      <table class="data-table">
+        <thead><tr><th>Тип відео</th><th>Вартість</th><th>Приклад</th></tr></thead>
+        <tbody>
+          <tr><td>Говорілки (AI talking head)</td><td style="color:var(--lime);">$35</td><td>Знайомство з лікарем, порада дня</td></tr>
+          <tr><td>Контентні (Faceless Explainers)</td><td style="color:var(--lime);">$50</td><td>Як проходить МРТ, симптоми діабету</td></tr>
+          <tr><td>UGC-стиль</td><td style="color:var(--lime);">$70</td><td>Відгук пацієнта, день з лікарем</td></tr>
+          <tr><td>Рекламні</td><td style="color:var(--lime);">$100</td><td>Промо-ролик клініки, послуги</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3 class="subsection">Додаткові послуги (Add-ons)</h3>
+    <div class="data-table-wrapper">
+      <table class="data-table">
+        <thead><tr><th>Add-on</th><th>Ціна</th><th>Коли доречно</th></tr></thead>
+        <tbody>
+          <tr><td>Монтаж додаткового контенту</td><td>від $12/хв</td><td>Вже є сирий матеріал зйомки</td></tr>
+          <tr><td>Бонус після дзвінка</td><td>1 AI-відео безкоштовно</td><td>Після першої зустрічі</td></tr>
+          <tr><td>TikTok-адаптація (кросспостинг)</td><td>від $200/міс</td><td>Для охоплення 18–35</td></tr>
+          <tr class="highlight-row"><td>Відео для сайту (75 сторінок послуг)</td><td>від $3,750 одноразово</td><td>Конверсія сторінок +80%</td></tr>
+          <tr class="highlight-row"><td>Doctor Videos — Фаза 1 (50 лікарів)</td><td>від $1,750 одноразово</td><td>Конверсія на сторінках лікарів +35–60%</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout green" style="margin-top:32px;">
+      <h4>Бонус: після дзвінка з нами — зробимо 1 AI-відео для вашого каналу безкоштовно</h4>
+      <p>Побачте якість нашої роботи на вашому реальному контенті. Без ризику, без зобов'язань. <a href="https://cal.com/bh-agency-essarm/30min?overlayCalendar=true" style="color:var(--lime); font-weight:700;" target="_blank">Забронювати дзвінок &rarr;</a></p>
+    </div>
+  </section>
+
+  <!-- SECTION 8: ROI -->
+  <section class="section" id="s8">
+    <div class="section-header">
+      <div class="section-num">08</div>
+      <h2 class="section-title">ROI розрахунок</h2>
+    </div>
+    <div class="projection-grid">
+      <div class="projection-card a">
+        <div class="projection-label">Без BH Agency (поточний стан)</div>
+        <div class="projection-metric"><span class="pm-label">YouTube підписники</span><span class="pm-value" style="color:var(--red);">3,890 (не зростає)</span></div>
+        <div class="projection-metric"><span class="pm-label">Нових відео/місяць</span><span class="pm-value" style="color:var(--red);">0</span></div>
+        <div class="projection-metric"><span class="pm-label">YouTube перегляди/місяць</span><span class="pm-value" style="color:var(--red);">~500</span></div>
+        <div class="projection-metric"><span class="pm-label">Ліди з YouTube</span><span class="pm-value" style="color:var(--red);">0</span></div>
+        <div class="projection-metric"><span class="pm-label">CAC через Google Ads</span><span class="pm-value">$15–30 / пацієнт</span></div>
+      </div>
+      <div class="projection-card b">
+        <div class="projection-label">З BH Agency — Пакет СИСТЕМА (місяць 7–12)</div>
+        <div class="projection-metric"><span class="pm-label">YouTube підписники</span><span class="pm-value" style="color:var(--lime);">25,000–50,000</span></div>
+        <div class="projection-metric"><span class="pm-label">Нових відео/місяць</span><span class="pm-value" style="color:var(--lime);">48</span></div>
+        <div class="projection-metric"><span class="pm-label">YouTube перегляди/місяць</span><span class="pm-value" style="color:var(--lime);">300K–500K</span></div>
+        <div class="projection-metric"><span class="pm-label">Органічні ліди/місяць</span><span class="pm-value" style="color:var(--lime);">150–300</span></div>
+        <div class="projection-metric"><span class="pm-label">CAC через YouTube</span><span class="pm-value" style="color:var(--lime);">~$0 (органіка)</span></div>
+      </div>
+    </div>
+    <div class="roi-highlight">
+      <div class="roi-label">ROI за рік (прогноз)</div>
+      <div class="roi-number">35–170%</div>
+      <p class="roi-desc">Інвестиція $24,000 (12 місяців) → 120–240 нових пацієнтів → $43,800–$87,600 доходу від нових пацієнтів</p>
+    </div>
+    <h3 class="subsection">Порівняння з традиційним продакшном</h3>
+    <div class="data-table-wrapper">
+      <table class="data-table">
+        <thead><tr><th>Параметр</th><th>Традиційна зйомка</th><th>BH Agency (AI + YouTube)</th></tr></thead>
+        <tbody>
+          <tr><td>Вартість 48 відео/місяць</td><td style="color:var(--red);">від $25,000</td><td style="color:var(--lime);">від $2,000</td></tr>
+          <tr><td>Час виробництва</td><td style="color:var(--red);">4–8 тижнів/партія</td><td style="color:var(--lime);">1–2 тижні/партія</td></tr>
+          <tr><td>Масштабованість</td><td style="color:var(--red);">Обмежена</td><td style="color:var(--lime);">Необмежена</td></tr>
+          <tr><td>SEO-оптимізація</td><td style="color:var(--red);">Не включена</td><td style="color:var(--lime);">Включена</td></tr>
+          <tr><td>Стратегія</td><td style="color:var(--red);">Не включена</td><td style="color:var(--lime);">Включена</td></tr>
+          <tr class="highlight-row"><td><strong>Економія</strong></td><td></td><td style="color:var(--lime);"><strong>від $22,000/міс (89–95%)</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout green"><h4>Додатковий ефект (поза ROI-розрахунком)</h4><ul><li>Brand awareness — мільйони переглядів = безкоштовна реклама</li><li>SEO boost — відео на сайті покращує позиції в Google</li><li>Конкурентна перевага — Добробут стає #1 у відео серед клінік</li><li>Рекрутинг — відео допомагає залучати лікарів</li><li>B2B — відео допомагає продавати корпоративні пакети страхування</li></ul></div>
+  </section>
+
+  <!-- SECTION 9: SWOT -->
+  <section class="section" id="s9">
+    <div class="section-header">
+      <div class="section-num">09</div>
+      <h2 class="section-title">SWOT-аналіз Добробуту (відео)</h2>
+    </div>
+    <div class="swot-grid">
+      <div class="swot-box strengths"><div class="swot-label">Strengths — Сильні сторони</div><ul class="swot-list"><li>✅ #1 приватна мережа за виручкою (4,4 млрд грн)</li><li>✅ 1,600 лікарів = 1,600 потенційних «контент-юнітів»</li><li>✅ 75+ спеціальностей = нескінченний контент</li><li>✅ Швидка допомога 5288 — унікальний бренд-актив</li><li>✅ 20 локацій = різноманітний візуальний контент</li><li>✅ Власна стоматологія і косметологія = додаткові вертикалі</li><li>✅ Благодійний фонд = emotional storytelling</li><li>✅ 4,1 млн загальних переглядів = SEO-вага збережена</li></ul></div>
+      <div class="swot-box weaknesses"><div class="swot-label">Weaknesses — Слабкі сторони</div><ul class="swot-list"><li>❌ YouTube канал мертвий — 1 рік без публікацій</li><li>❌ Немає TikTok — пропущена аудиторія 18–35</li><li>❌ Немає Telegram каналу</li><li>❌ Keywords частково російською — потрібна українізація</li><li>❌ Немає відео на сайті — втрата конверсії</li><li>❌ Instagram (26К) програє ОН Клініку (50К) вдвічі</li><li>❌ Немає системи відео-продакшну</li><li>❌ Контент-стратегія застаріла (текст + фото)</li></ul></div>
+      <div class="swot-box opportunities"><div class="swot-label">Opportunities — Можливості</div><ul class="swot-list"><li>🟢 AI Video = масштабне виробництво за 5–10% вартості зйомки</li><li>🟢 YouTube SEO медичних запитів — мільйони переглядів безкоштовно</li><li>🟢 Shorts/Reels/TikTok — вірусний медичний контент</li><li>🟢 75 спеціальностей × 10 відео = 750+ SEO-активів</li><li>🟢 1,600 Doctor Intro Videos = конверсія +35–60%</li><li>🟢 Конкуренти (крім ОН Клініку) слабкі — вікно 6–12 міс</li><li>🟢 YouTube Shorts = найшвидший спосіб росту підписників 2026</li><li>🟢 B2B відео для корпоративного страхування</li></ul></div>
+      <div class="swot-box threats"><div class="swot-label">Threats — Загрози</div><ul class="swot-list"><li>🔴 ОН Клінік нарощує відео-присутність щомісяця</li><li>🔴 Конкуренти (INTO-SANA, DOC.UA) починають нарощувати YouTube</li><li>🔴 Держклініки покращують digital-присутність</li><li>🔴 AI-регуляція медичного контенту може посилитися</li><li>🔴 Без дій YouTube буде «похований» алгоритмом</li><li>🔴 Нові medtech стартапи займають нішу відео-медицини</li></ul></div>
+    </div>
+  </section>
+
+  <!-- SECTION 10: 90-DAY PLAN -->
+  <section class="section" id="s10">
+    <div class="section-header">
+      <div class="section-num">10</div>
+      <h2 class="section-title">Конкретний план запуску — перші 90 днів</h2>
+    </div>
+    <div class="timeline-grid">
+      <div class="timeline-item"><div class="timeline-dot">1</div><div class="timeline-content"><h4>Тиждень 1–2: Аудит та стратегія</h4><ul><li>Повний аудит каналу + keyword research</li><li>Розробка Hub/Help/Hero контент-плану на 3 місяці</li><li>ТОП-20 пошукових запитів для відео</li><li>Оновлення каналу: опис, keywords, візуал, банер</li><li>Створення thumbnail templates</li></ul></div></div>
+      <div class="timeline-item"><div class="timeline-dot">2</div><div class="timeline-content"><h4>Тиждень 3–4: Перші відео</h4><ul><li>8 AI Faceless Explainers (ТОП пошукові запити)</li><li>5 Doctor Intro Videos (найпопулярніші лікарі)</li><li>10 YouTube Shorts (медичні факти, поради)</li><li>Публікація з SEO-оптимізацією</li></ul></div></div>
+      <div class="timeline-item"><div class="timeline-dot">3</div><div class="timeline-content"><h4>Місяць 2: Масштабування</h4><ul><li>8 довгих AI відео + 20 Shorts (YouTube Growth)</li><li>20 AI-відео (explainers + doctor intros + testimonials)</li><li>Crossposting Shorts → Instagram Reels</li><li>Перша аналітика + коригування стратегії</li></ul></div></div>
+      <div class="timeline-item"><div class="timeline-dot">4</div><div class="timeline-content"><h4>Місяць 3: Повний конвеєр</h4><ul><li>48 одиниць контенту (повний обсяг пакету СИСТЕМА)</li><li>Запуск TikTok (crossposting Shorts)</li><li>Відео для сайту (перші 20 сторінок послуг)</li><li>Повний аналітичний звіт + стратегія на наступний квартал</li></ul></div></div>
+    </div>
+    <h3 class="subsection">Очікувані результати за 90 днів</h3>
+    <div class="data-table-wrapper">
+      <table class="data-table">
+        <thead><tr><th>Метрика</th><th>Зараз</th><th>Через 90 днів</th></tr></thead>
+        <tbody>
+          <tr><td>Підписники YouTube</td><td style="color:var(--red);">3,890</td><td style="color:var(--lime);">6,000–8,000</td></tr>
+          <tr><td>Відео на каналі</td><td style="color:var(--red);">118</td><td style="color:var(--lime);">262+ (118 + 144 нових)</td></tr>
+          <tr><td>Перегляди/місяць</td><td style="color:var(--red);">~500</td><td style="color:var(--lime);">30,000–50,000</td></tr>
+          <tr><td>Shorts</td><td style="color:var(--red);">0</td><td style="color:var(--lime);">60+</td></tr>
+          <tr><td>Doctor Intro Videos</td><td style="color:var(--red);">0</td><td style="color:var(--lime);">15+</td></tr>
+          <tr class="highlight-row"><td><strong>Органічні ліди/місяць</strong></td><td style="color:var(--red);"><strong>0</strong></td><td style="color:var(--lime);"><strong>15–30</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SECTION 11: AI CONTENT SYSTEM -->
+  <section class="section" id="s11">
+    <div class="section-header">
+      <div class="section-num">11</div>
+      <h2 class="section-title">AI Content System — як ми будуємо</h2>
+    </div>
+
+    <p class="body-text">BH Agency будує для Добробуту не просто «відео», а повноцінну AI-контент систему. Це конвеєр що працює автоматично: від медичного бриф-документу до публікації на 5 платформах.</p>
+
+    <h3 class="subsection">Виробничий пайплайн</h3>
+    <div class="pipeline-grid">
+      <div class="pipeline-step">
+        <div class="pipeline-step-num">Крок 01</div>
+        <div class="pipeline-step-icon">📋</div>
+        <div class="pipeline-step-title">Медичний бриф</div>
+        <div class="pipeline-step-desc">Тема + лікар-консультант + ключові слова + цільова аудиторія</div>
+      </div>
+      <div class="pipeline-step">
+        <div class="pipeline-step-num">Крок 02</div>
+        <div class="pipeline-step-icon">✍️</div>
+        <div class="pipeline-step-title">AI Сценарій</div>
+        <div class="pipeline-step-desc">GPT-4 генерує сценарій → редактор-медик перевіряє → фінальний текст</div>
+      </div>
+      <div class="pipeline-step">
+        <div class="pipeline-step-num">Крок 03</div>
+        <div class="pipeline-step-icon">🎬</div>
+        <div class="pipeline-step-title">AI Продакшн</div>
+        <div class="pipeline-step-desc">AI voice-over → AI відео-генерація → анімації → монтаж</div>
+      </div>
+      <div class="pipeline-step">
+        <div class="pipeline-step-num">Крок 04</div>
+        <div class="pipeline-step-icon">✅</div>
+        <div class="pipeline-step-title">QA + SEO</div>
+        <div class="pipeline-step-desc">Медична точність → SEO title/description → A/B thumbnail</div>
+      </div>
+      <div class="pipeline-step">
+        <div class="pipeline-step-num">Крок 05</div>
+        <div class="pipeline-step-icon">🚀</div>
+        <div class="pipeline-step-title">Публікація</div>
+        <div class="pipeline-step-desc">YouTube → Instagram Reels → TikTok → Facebook → Сайт</div>
+      </div>
+    </div>
+
+    <h3 class="subsection">Масштаб AI-системи для Добробуту</h3>
+    <div class="scale-numbers">
+      <div class="scale-num-card"><div class="scale-num-value">1,600</div><div class="scale-num-label">Лікарів → відео-візитки</div></div>
+      <div class="scale-num-card"><div class="scale-num-value">750+</div><div class="scale-num-label">SEO відео за 12 міс</div></div>
+      <div class="scale-num-card"><div class="scale-num-value">5×</div><div class="scale-num-label">Платформ одночасно</div></div>
+      <div class="scale-num-card"><div class="scale-num-value">–95%</div><div class="scale-num-label">Вартість vs традиційна зйомка</div></div>
+    </div>
+
+    <div class="insight-grid">
+      <div class="insight-card info">
+        <span class="insight-icon">🤖</span>
+        <div class="insight-title">AI Voice — голос лікаря без зйомки</div>
+        <div class="insight-desc">Клонуємо голос реального лікаря Добробуту (з дозволу) або використовуємо професійний AI voice. Пацієнт чує конкретного фахівця — довіра вища.</div>
+      </div>
+      <div class="insight-card opportunity">
+        <span class="insight-icon">🎯</span>
+        <div class="insight-title">Персоналізація під спеціальність</div>
+        <div class="insight-desc">Кожна з 75+ спеціальностей отримує власний тон, стиль і ключові слова. Педіатрія ≠ кардіологія ≠ стоматологія. Система адаптується автоматично.</div>
+      </div>
+      <div class="insight-card info">
+        <span class="insight-icon">📊</span>
+        <div class="insight-title">Дашборд і аналітика</div>
+        <div class="insight-desc">Щомісячний звіт: які відео приносять трафік, конверсії, нових пацієнтів. A/B тестування заголовків і thumbnail в режимі реального часу.</div>
+      </div>
+      <div class="insight-card opportunity">
+        <span class="insight-icon">🔄</span>
+        <div class="insight-title">Repurposing: 1 відео → 5 форматів</div>
+        <div class="insight-desc">Одне довге відео автоматично перетворюється: YouTube Full → 3 Shorts → Reels → TikTok → Карусель Instagram. 1 зусилля = 5x охоплення.</div>
+      </div>
+    </div>
+
+    <div class="key-finding">
+      <div class="key-finding-label">◆ Чому це працює для медичної мережі</div>
+      <p>Традиційна зйомка лікаря — 2 год підготовки + 1 год зйомки + тиждень монтажу + $300–500 вартість. Помножте на 1,600 лікарів = <strong>неможливо масштабувати.</strong> AI-система робить це за <strong>7 хвилин і від $35 за відео</strong>. Добробут отримує контентний актив на роки вперед.</p>
+    </div>
+  </section>
+
+  <!-- SECTION 13: NICHE PULSE CHECK -->
+  <section class="section" id="s13">
+    <div class="section-header">
+      <div class="section-num">13</div>
+      <h2 class="section-title">Niche Pulse Check &mdash; що вірусить у медичному YouTube зараз</h2>
+    </div>
+
+    <p class="body-text">Ми дослідили YouTube за допомогою <strong style="color:var(--lime);">Algrow AI</strong> (semantic vector search по мільйонах відео). Ось що набирає перегляди в медичній ніші <strong>прямо зараз</strong>. Це не теорія &mdash; це реальні відео з реальними переглядами.</p>
+
+    <div class="callout">
+      <h4>Чому це важливо для Добробуту</h4>
+      <p>Канали з 915&ndash;4,840 підписниками набирають 53K&ndash;378K переглядів на медичних відео. Лікарі-блогери з 34K subs мають 29K views на hospital vlogs. Patient stories набирають 377K views. Це означає, що <strong>YouTube алгоритм голодний</strong> на медичний контент. Добробут з 1,600 лікарями, 75+ спеціальностями і 3,890 підписниками може зробити в 10&ndash;100x краще, бо має реальну медичну експертизу.</p>
+    </div>
+
+    <!-- LONGFORM VIRAL -->
+    <div class="pulse-category">
+      <h3 class="subsection"><span>Longform &mdash; що набирає перегляди</span> <span class="pulse-tag longform-tag">Long-form</span></h3>
+      <div class="video-card-grid">
+
+        <div class="video-card">
+          <img class="vc-thumb" src="https://i.ytimg.com/vi/wC0C2HDHKGk/mqdefault.jpg" alt="Nurse vs Doctor Vlog" loading="lazy">
+          <span class="vc-badge longform">Longform</span>
+          <span class="vc-lang lang-en">EN</span>
+          <div class="vc-body">
+            <div class="vc-title">Nurse vs Doctor Day In the Life Vlog | Surgical Edition</div>
+            <div class="vc-channel">Nurse Zara &middot; 67.7K subs</div>
+            <div class="vc-stats">
+              <span class="views">378,365 views</span>
+              <span class="outlier">2.8x outlier</span>
+            </div>
+          </div>
+          <a class="vc-link" href="https://www.youtube.com/watch?v=wC0C2HDHKGk" target="_blank">Дивитись &rarr;</a>
+        </div>
+
+        <div class="video-card">
+          <img class="vc-thumb" src="https://i.ytimg.com/vi/eWb8EMXz2Y4/mqdefault.jpg" alt="Medical Life at KMC" loading="lazy">
+          <span class="vc-badge longform">Longform</span>
+          <span class="vc-lang lang-en">EN</span>
+          <div class="vc-body">
+            <div class="vc-title">Intro | Our Stories | Medical Life at KMC Manipal</div>
+            <div class="vc-channel">The Nerd's Anatomy &middot; 22.4K subs</div>
+            <div class="vc-stats">
+              <span class="views">292,714 views</span>
+              <span class="outlier">4.5x outlier</span>
+            </div>
+          </div>
+          <a class="vc-link" href="https://www.youtube.com/watch?v=eWb8EMXz2Y4" target="_blank">Дивитись &rarr;</a>
+        </div>
+
+        <div class="video-card">
+          <img class="vc-thumb" src="https://i.ytimg.com/vi/EGnSLwW40cs/mqdefault.jpg" alt="Day in Life of Doctor NYC" loading="lazy">
+          <span class="vc-badge longform">Longform</span>
+          <span class="vc-lang lang-en">EN</span>
+          <div class="vc-body">
+            <div class="vc-title">Day In The Life of A Doctor: Medicine Intern in NYC!</div>
+            <div class="vc-channel">Dr. Shirin Syed &middot; 94.1K subs</div>
+            <div class="vc-stats">
+              <span class="views">132,175 views</span>
+              <span class="outlier">1.4x outlier</span>
+            </div>
+          </div>
+          <a class="vc-link" href="https://www.youtube.com/watch?v=EGnSLwW40cs" target="_blank">Дивитись &rarr;</a>
+        </div>
+
+        <div class="video-card">
+          <img class="vc-thumb" src="https://i.ytimg.com/vi/X9J2ea8iNnM/mqdefault.jpg" alt="Dental Clinic Commercial" loading="lazy">
+          <span class="vc-badge longform">Longform</span>
+          <span class="vc-lang lang-en">EN</span>
+          <div class="vc-body">
+            <div class="vc-title">Dental Clinic | Commercial Video</div>
+            <div class="vc-channel">Avinov Films &middot; 4.7K subs</div>
+            <div class="vc-stats">
+              <span class="views">99,958 views</span>
+              <span class="outlier">12.8x outlier</span>
+            </div>
+          </div>
+          <a class="vc-link" href="https://www.youtube.com/watch?v=X9J2ea8iNnM" target="_blank">Дивитись &rarr;</a>
+        </div>
+
+        <div class="video-card">
+          <img class="vc-thumb" src="https://i.ytimg.com/vi/OaSTVSwIe-w/mqdefault.jpg" alt="Patient Story Ochsner" loading="lazy">
+          <span class="vc-badge longform">Longform</span>
+          <span class="vc-lang lang-en">EN</span>
+          <div class="vc-body">
+            <div class="vc-title">Serena Gray Patient Story</div>
+            <div class="vc-channel">Ochsner LSU Health &middot; 915 subs</div>
+            <div class="vc-stats">
+              <span class="views">53,756 views</span>
+              <span class="outlier">15.3x outlier</span>
+            </div>
+          </div>
+          <a class="vc-link" href="https://www.youtube.com/watch?v=OaSTVSwIe-w" target="_blank">Дивитись &rarr;</a>
+        </div>
+
+        <div class="video-card">
+          <img class="vc-thumb" src="https://i.ytimg.com/vi/AVCIBc8uGeM/mqdefault.jpg" alt="Patient Stories Boston Scientific" loading="lazy">
+          <span class="vc-badge longform">Longform</span>
+          <span class="vc-lang lang-en">EN</span>
+          <div class="vc-body">
+            <div class="vc-title">Patient Stories: Moments Like These</div>
+            <div class="vc-channel">Boston Scientific &middot; 3.9K subs</div>
+            <div class="vc-stats">
+              <span class="views">33,069 views</span>
+              <span class="outlier">2.7x outlier</span>
+            </div>
+          </div>
+          <a class="vc-link" href="https://www.youtube.com/watch?v=AVCIBc8uGeM" target="_blank">Дивитись &rarr;</a>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- SHORTS VIRAL -->
+    <div class="pulse-category">
+      <h3 class="subsection"><span>Shorts &mdash; що вірусить</span> <span class="pulse-tag shorts-tag">Shorts</span></h3>
+      <div class="video-card-grid">
+
+        <div class="video-card">
+          <img class="vc-thumb" src="https://i.ytimg.com/vi/RZ66zgzRLQ0/mqdefault.jpg" alt="Hospital CCTV" loading="lazy">
+          <span class="vc-badge shorts">Shorts</span>
+          <span class="vc-lang lang-en">EN</span>
+          <div class="vc-body">
+            <div class="vc-title">What hospital is this??? #hospital #cctv #nurse #caught</div>
+            <div class="vc-channel">Olivia Jaymes &middot; 529K subs</div>
+            <div class="vc-stats">
+              <span class="views">8,122,771 views</span>
+              <span class="outlier">5.6x outlier</span>
+            </div>
+          </div>
+          <a class="vc-link" href="https://www.youtube.com/shorts/RZ66zgzRLQ0" target="_blank">Дивитись &rarr;</a>
+        </div>
+
+        <div class="video-card">
+          <img class="vc-thumb" src="https://i.ytimg.com/vi/_hDP5T1cHic/mqdefault.jpg" alt="Educational Cardio" loading="lazy">
+          <span class="vc-badge shorts">Shorts</span>
+          <span class="vc-lang lang-en">EN</span>
+          <div class="vc-body">
+            <div class="vc-title">Educational Cardio #medicine #doctor #medical</div>
+            <div class="vc-channel">Nick Baumel &middot; 30.4K subs</div>
+            <div class="vc-stats">
+              <span class="views">843,985 views</span>
+            </div>
+          </div>
+          <a class="vc-link" href="https://www.youtube.com/shorts/_hDP5T1cHic" target="_blank">Дивитись &rarr;</a>
+        </div>
+
+        <div class="video-card">
+          <img class="vc-thumb" src="https://i.ytimg.com/vi/Kfk2gBugVPM/mqdefault.jpg" alt="Hospital Stories" loading="lazy">
+          <span class="vc-badge shorts">Shorts</span>
+          <span class="vc-lang lang-en">EN</span>
+          <div class="vc-body">
+            <div class="vc-title">Hospital Stories: pt 1 of 4</div>
+            <div class="vc-channel">Dr. Elisabeth Potter, MD &middot; 110K subs</div>
+            <div class="vc-stats">
+              <span class="views">377,246 views</span>
+              <span class="outlier">2.8x outlier</span>
+            </div>
+          </div>
+          <a class="vc-link" href="https://www.youtube.com/shorts/Kfk2gBugVPM" target="_blank">Дивитись &rarr;</a>
+        </div>
+
+        <div class="video-card">
+          <img class="vc-thumb" src="https://i.ytimg.com/vi/FY0Kj0QI1UQ/mqdefault.jpg" alt="Real Doctors VS Shows" loading="lazy">
+          <span class="vc-badge shorts">Shorts</span>
+          <span class="vc-lang lang-en">EN</span>
+          <div class="vc-body">
+            <div class="vc-title">Real Doctors VS Shows</div>
+            <div class="vc-channel">Specular Action &middot; 76.4K subs</div>
+            <div class="vc-stats">
+              <span class="views">211,872 views</span>
+            </div>
+          </div>
+          <a class="vc-link" href="https://www.youtube.com/shorts/FY0Kj0QI1UQ" target="_blank">Дивитись &rarr;</a>
+        </div>
+
+        <div class="video-card">
+          <img class="vc-thumb" src="https://i.ytimg.com/vi/rU7xccmiuos/mqdefault.jpg" alt="Health Tips" loading="lazy">
+          <span class="vc-badge shorts">Shorts</span>
+          <span class="vc-lang lang-en">EN</span>
+          <div class="vc-body">
+            <div class="vc-title">Health Tips #shorts #ytshorts #health</div>
+            <div class="vc-channel">Bold Facts &middot; 238K subs</div>
+            <div class="vc-stats">
+              <span class="views">81,208 views</span>
+            </div>
+          </div>
+          <a class="vc-link" href="https://www.youtube.com/shorts/rU7xccmiuos" target="_blank">Дивитись &rarr;</a>
+        </div>
+
+        <div class="video-card">
+          <img class="vc-thumb" src="https://i.ytimg.com/vi/cpnaIOUznFc/mqdefault.jpg" alt="Hospital Chaos" loading="lazy">
+          <span class="vc-badge shorts">Shorts</span>
+          <span class="vc-lang lang-en">EN</span>
+          <div class="vc-body">
+            <div class="vc-title">Hospital Chaos | The Good Doctor</div>
+            <div class="vc-channel">The world of Murphy &middot; 17.8K subs</div>
+            <div class="vc-stats">
+              <span class="views">125,363 views</span>
+            </div>
+          </div>
+          <a class="vc-link" href="https://www.youtube.com/shorts/cpnaIOUznFc" target="_blank">Дивитись &rarr;</a>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="key-finding">
+      <div class="key-finding-label">&#9670; Висновок з Niche Pulse</div>
+      <p>Медичний YouTube &mdash; <strong>один з найпопулярніших вертикалів</strong>. Patient stories, doctor vlogs, medical education, health tips &mdash; все набирає сотні тисяч переглядів. Канал клініки з 915 підписниками набирає 53K views (15x outlier). Добробут з 1,600 лікарями і 75+ спеціальностями може домінувати в цій ніші в Україні.</p>
+    </div>
+  </section>
+
+  <!-- SECTION 14: 10 VIDEO IDEAS FOR ДОБРОБУТ -->
+  <section class="section" id="s14">
+    <div class="section-header">
+      <div class="section-num">14</div>
+      <h2 class="section-title">10 готових відео-ідей для Добробуту</h2>
+    </div>
+
+    <p class="body-text">На основі niche data, SEO-попиту і унікальних активів Добробуту &mdash; <strong>10 конкретних ідей</strong>, які ми б реалізували в перші 30 днів. Кожна &mdash; це proof of demand + унікальний кут Добробуту.</p>
+
+    <div class="idea-grid">
+      <div class="idea-card">
+        <div class="idea-num">Ідея #1</div>
+        <div class="idea-title">День з бригадою швидкої 5288</div>
+        <div class="idea-meta">Longform 10&ndash;15 хв &middot; Hero-контент</div>
+        <div class="idea-desc">Унікальний бренд-актив, якого немає у жодного конкурента. Вірусний потенціал 100K+ views. Behind-the-scenes формат з реальними викликами.</div>
+      </div>
+      <div class="idea-card">
+        <div class="idea-num">Ідея #2</div>
+        <div class="idea-title">Як знизити тиск без таблеток &mdash; кардіолог Добробуту пояснює</div>
+        <div class="idea-meta">Longform 8&ndash;12 хв &middot; Help-контент</div>
+        <div class="idea-desc">90K+ пошуків/місяць. SEO-магніт. Експертиза реального кардіолога = довіра. AI Faceless формат &mdash; $50/відео.</div>
+      </div>
+      <div class="idea-card">
+        <div class="idea-num">Ідея #3</div>
+        <div class="idea-title">5 ознак що вам ТЕРМІНОВО потрібно до лікаря</div>
+        <div class="idea-meta">Shorts 30&ndash;60 сек</div>
+        <div class="idea-desc">Вірусний формат "червоних прапорців". Медичні Shorts набирають 100K&ndash;8M views. Кросспостинг: YouTube + Reels + TikTok.</div>
+      </div>
+      <div class="idea-card">
+        <div class="idea-num">Ідея #4</div>
+        <div class="idea-title">Перший рік малюка &mdash; повний гід від педіатра</div>
+        <div class="idea-meta">Longform 12&ndash;18 хв &middot; Hub-серія</div>
+        <div class="idea-desc">Попереднє відео Добробуту на цю тему набрало 5,300 views &mdash; proof of demand. Оновлена AI-версія з кращим SEO може набрати 50K+.</div>
+      </div>
+      <div class="idea-card">
+        <div class="idea-num">Ідея #5</div>
+        <div class="idea-title">Міф чи правда? Медичні факти за 30 секунд</div>
+        <div class="idea-meta">Shorts серія &middot; 20 випусків/місяць</div>
+        <div class="idea-desc">Найшвидший формат росту підписників. 75 спеціальностей = нескінченний контент. $35/відео, AI talking head лікаря.</div>
+      </div>
+      <div class="idea-card">
+        <div class="idea-num">Ідея #6</div>
+        <div class="idea-title">Як проходить МРТ &mdash; все що потрібно знати</div>
+        <div class="idea-meta">Longform 5&ndash;8 хв &middot; Help-контент</div>
+        <div class="idea-desc">Страх перед процедурою &mdash; #1 бар'єр для запису (43% пацієнтів). Відео знімає тривогу = збільшує конверсію в запис. AI Explainer $50.</div>
+      </div>
+      <div class="idea-card">
+        <div class="idea-num">Ідея #7</div>
+        <div class="idea-title">Знайомтесь: ваш лікар Добробуту</div>
+        <div class="idea-meta">Shorts 60 сек &middot; Doctor Intro серія</div>
+        <div class="idea-desc">1,600 лікарів &times; відео-візитка = 1,600 SEO-активів. Конверсія запис на прийом +35&ndash;60%. Фаза 1: 50 лікарів, $35/відео.</div>
+      </div>
+      <div class="idea-card">
+        <div class="idea-num">Ідея #8</div>
+        <div class="idea-title">Що відбувається у вашому тілі коли ви не спите</div>
+        <div class="idea-meta">Longform 8&ndash;10 хв &middot; Science-контент</div>
+        <div class="idea-desc">Evergreen тема з 50K+ пошуків/місяць. AI анімація + коментар сомнолога Добробуту. Потенціал 100K+ views.</div>
+      </div>
+      <div class="idea-card">
+        <div class="idea-num">Ідея #9</div>
+        <div class="idea-title">Вебінар Добробуту &rarr; YouTube контент (repurposing)</div>
+        <div class="idea-meta">Longform + 5 Shorts з одного вебінару</div>
+        <div class="idea-desc">Добробут вже проводить вебінари. Кожен вебінар = 1 довге відео + 5 Shorts. Нульова додаткова зйомка. Repurposing existing контенту.</div>
+      </div>
+      <div class="idea-card">
+        <div class="idea-num">Ідея #10</div>
+        <div class="idea-title">Вакцинація дітей 2026 &mdash; повний графік і відповіді на питання</div>
+        <div class="idea-meta">Longform 10&ndash;15 хв &middot; Seasonal Help</div>
+        <div class="idea-desc">25K+ пошуків/місяць, пік весна-осінь. Ідеальний timing для запуску. Педіатрія Добробуту &mdash; proof of demand (5,300&ndash;5,800 views на попередніх відео).</div>
+      </div>
+    </div>
+
+    <div class="callout green">
+      <h4>Ці 10 ідей &mdash; перший місяць. Потенціал &mdash; нескінченний.</h4>
+      <p>75 спеціальностей &times; 10 відео = <strong>750 SEO-активів</strong> за перший рік. Кожне працює роками, приносячи органічний трафік і нових пацієнтів. Ми побудуємо цю систему для Добробуту.</p>
+    </div>
+  </section>
+
+  <!-- SECTION 15: COMPETITOR INTELLIGENCE -->
+  <section class="section" id="s15">
+    <div class="section-header">
+      <div class="section-num">15</div>
+      <h2 class="section-title">Конкурентна розвідка &mdash; YouTube</h2>
+    </div>
+
+    <p class="body-text">Порівняння YouTube-каналів трьох ключових гравців у медичному сегменті. Дані з YouTube Data API v3 (квітень 2026).</p>
+
+    <div class="competitor-grid">
+      <div class="competitor-card" style="border-top: 3px solid var(--lime);">
+        <div class="comp-header">
+          <div class="comp-name" style="color:var(--lime);">Добробут (@MCDobrobut)</div>
+          <div class="comp-stats">
+            <div style="display:flex; gap:20px; margin-top:8px;">
+              <div><span style="font-family:var(--font-heading); font-size:1.5rem; font-weight:900; color:var(--lime);">3,900</span><br><span style="font-size:0.7rem; color:var(--text-muted);">підписників</span></div>
+              <div><span style="font-family:var(--font-heading); font-size:1.5rem; font-weight:900; color:var(--text-primary);">119</span><br><span style="font-size:0.7rem; color:var(--text-muted);">відео</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="comp-video">
+          <div style="font-size:0.7rem; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.08em; font-family:var(--font-heading); font-weight:700; margin-bottom:8px;">ТОП відео</div>
+          <img class="comp-thumb" src="https://i.ytimg.com/vi/oWjN_vISkrE/mqdefault.jpg" alt="Top video Добробут" loading="lazy">
+          <div class="comp-video-title">Топ-відео каналу Добробуту</div>
+          <div class="comp-video-views">74,687 переглядів</div>
+        </div>
+      </div>
+
+      <div class="competitor-card" style="border-top: 3px solid var(--blue);">
+        <div class="comp-header">
+          <div class="comp-name">INTO-SANA</div>
+          <div class="comp-stats">
+            <div style="display:flex; gap:20px; margin-top:8px;">
+              <div><span style="font-family:var(--font-heading); font-size:1.5rem; font-weight:900; color:var(--blue-light);">1,610</span><br><span style="font-size:0.7rem; color:var(--text-muted);">підписників</span></div>
+              <div><span style="font-family:var(--font-heading); font-size:1.5rem; font-weight:900; color:var(--text-primary);">194</span><br><span style="font-size:0.7rem; color:var(--text-muted);">відео</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="comp-video">
+          <div style="font-size:0.7rem; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.08em; font-family:var(--font-heading); font-weight:700; margin-bottom:8px;">ТОП відео</div>
+          <img class="comp-thumb" src="https://i.ytimg.com/vi/7_IgSzgWXc4/mqdefault.jpg" alt="Top video INTO-SANA" loading="lazy">
+          <div class="comp-video-title">Топ-відео INTO-SANA</div>
+          <div class="comp-video-views">94,406 переглядів</div>
+          <div style="margin-top:8px; font-size:0.78rem; color:var(--orange);">INTO-SANA випускає 194 відео при 1,610 subs &mdash; більший каталог при менших subs. Доказ: стратегія &gt; аудиторія.</div>
+        </div>
+      </div>
+
+      <div class="competitor-card" style="border-top: 3px solid var(--purple);">
+        <div class="comp-header">
+          <div class="comp-name">DOC.UA</div>
+          <div class="comp-stats">
+            <div style="display:flex; gap:20px; margin-top:8px;">
+              <div><span style="font-family:var(--font-heading); font-size:1.5rem; font-weight:900; color:var(--purple);">8,750</span><br><span style="font-size:0.7rem; color:var(--text-muted);">підписників</span></div>
+              <div><span style="font-family:var(--font-heading); font-size:1.5rem; font-weight:900; color:var(--text-primary);">335</span><br><span style="font-size:0.7rem; color:var(--text-muted);">відео</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="comp-video">
+          <div style="font-size:0.7rem; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.08em; font-family:var(--font-heading); font-weight:700; margin-bottom:8px;">Ключовий інсайт</div>
+          <div style="font-size:0.85rem; color:var(--text-secondary); line-height:1.6; padding:12px 0;">DOC.UA &mdash; агрегатор, не клініка. Але має 335 відео і 8,750 підписників. Подкаст-формат + лікарі-гості. Добробут має 1,600 власних лікарів &mdash; конкурентна перевага.</div>
+          <div style="margin-top:8px; font-size:0.78rem; color:var(--red);">DOC.UA є digital-лідером медичного YouTube, попри те, що не має жодної клініки. Добробут може перехопити лідерство за 6 місяців.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="data-table-wrapper" style="margin-top:32px;">
+      <table class="data-table">
+        <thead><tr><th>Метрика</th><th style="color:var(--lime);">Добробут</th><th>INTO-SANA</th><th>DOC.UA</th></tr></thead>
+        <tbody>
+          <tr><td>Підписники</td><td style="color:var(--lime);">3,900</td><td>1,610</td><td style="color:var(--red);">8,750</td></tr>
+          <tr><td>Кількість відео</td><td>119</td><td>194</td><td style="color:var(--red);">335</td></tr>
+          <tr><td>ТОП відео (views)</td><td>74,687</td><td style="color:var(--lime);">94,406</td><td>&mdash;</td></tr>
+          <tr><td>Частота публікацій</td><td style="color:var(--red);">0 (мертвий)</td><td>Помірна</td><td>Активна</td></tr>
+          <tr><td>Shorts</td><td style="color:var(--red);">0</td><td>Мало</td><td>Є</td></tr>
+          <tr><td>Тип бізнесу</td><td style="color:var(--lime);">Клініка (#1)</td><td>Клініка</td><td>Агрегатор</td></tr>
+          <tr class="highlight-row"><td><strong>Потенціал</strong></td><td style="color:var(--lime);"><strong>НАЙВИЩИЙ</strong></td><td>Середній</td><td>Обмежений</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="key-finding">
+      <div class="key-finding-label">&#9670; Стратегічний висновок</div>
+      <p>Добробут має <strong>найбільший потенціал</strong> серед усіх медичних гравців: #1 бренд, 1,600 лікарів, 75+ спеціальностей. Але <strong>DOC.UA вже зайняв digital-лідерство</strong> з 335 відео і 8,750 subs. Вікно для перехоплення &mdash; 6 місяців. Далі розрив буде критичним.</p>
+    </div>
+  </section>
+
+  <!-- SECTION 16: TEAM EXPERIENCE -->
+  <section class="section" id="s16">
+    <div class="section-header">
+      <div class="section-num">16</div>
+      <h2 class="section-title">Попередній досвід команди в інших агенціях</h2>
+    </div>
+    <p class="body-text" style="text-align:center; margin-bottom: 32px;">Наша команда працювала з цими брендами до створення BH Agency. Це досвід, який ми приносимо кожному клієнту.</p>
+    <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:16px; margin: 32px 0;">
+      <div style="background:var(--bg-card); border:1px solid var(--border-subtle); border-radius:12px; padding:20px 32px; text-align:center; min-width:140px; transition: all 0.3s;">
+        <div style="font-family:var(--font-heading); font-size:1.1rem; font-weight:800; color:var(--lime);">ICTV</div>
+      </div>
+      <div style="background:var(--bg-card); border:1px solid var(--border-subtle); border-radius:12px; padding:20px 32px; text-align:center; min-width:140px; transition: all 0.3s;">
+        <div style="font-family:var(--font-heading); font-size:1.1rem; font-weight:800; color:var(--text-primary);">Новий Канал</div>
+      </div>
+      <div style="background:var(--bg-card); border:1px solid var(--border-subtle); border-radius:12px; padding:20px 32px; text-align:center; min-width:140px; transition: all 0.3s;">
+        <div style="font-family:var(--font-heading); font-size:1.1rem; font-weight:800; color:var(--text-primary);">Watsons</div>
+      </div>
+      <div style="background:var(--bg-card); border:1px solid var(--border-subtle); border-radius:12px; padding:20px 32px; text-align:center; min-width:140px; transition: all 0.3s;">
+        <div style="font-family:var(--font-heading); font-size:1.1rem; font-weight:800; color:var(--text-primary);">AJAX</div>
+      </div>
+      <div style="background:var(--bg-card); border:1px solid var(--border-subtle); border-radius:12px; padding:20px 32px; text-align:center; min-width:140px; transition: all 0.3s;">
+        <div style="font-family:var(--font-heading); font-size:1.1rem; font-weight:800; color:var(--text-primary);">Visit Ukraine</div>
+      </div>
+      <div style="background:var(--bg-card); border:1px solid var(--border-subtle); border-radius:12px; padding:20px 32px; text-align:center; min-width:140px; transition: all 0.3s;">
+        <div style="font-family:var(--font-heading); font-size:1.1rem; font-weight:800; color:var(--text-primary);">ZEST</div>
+      </div>
+      <div style="background:var(--bg-card); border:1px solid var(--border-subtle); border-radius:12px; padding:20px 32px; text-align:center; min-width:140px; transition: all 0.3s;">
+        <div style="font-family:var(--font-heading); font-size:1.1rem; font-weight:800; color:var(--text-primary);">Brocard</div>
+      </div>
+      <div style="background:var(--bg-card); border:1px solid var(--border-subtle); border-radius:12px; padding:20px 32px; text-align:center; min-width:140px; transition: all 0.3s;">
+        <div style="font-family:var(--font-heading); font-size:1.1rem; font-weight:800; color:var(--text-primary);">Humer</div>
+      </div>
+      <div style="background:var(--bg-card); border:1px solid var(--border-subtle); border-radius:12px; padding:20px 32px; text-align:center; min-width:140px; transition: all 0.3s;">
+        <div style="font-family:var(--font-heading); font-size:1.1rem; font-weight:800; color:var(--lime);">Wilderness Cooking</div>
+      </div>
+      <div style="background:var(--bg-card); border:1px solid var(--border-subtle); border-radius:12px; padding:20px 32px; text-align:center; min-width:140px; transition: all 0.3s;">
+        <div style="font-family:var(--font-heading); font-size:1.1rem; font-weight:800; color:var(--text-primary);">LeeLoo AI</div>
+      </div>
+      <div style="background:var(--bg-card); border:1px solid var(--border-subtle); border-radius:12px; padding:20px 32px; text-align:center; min-width:140px; transition: all 0.3s;">
+        <div style="font-family:var(--font-heading); font-size:1.1rem; font-weight:800; color:var(--text-primary);">Здоровий Рух</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 12: WHY NOW + CTA -->
+  <section class="section" id="s12">
+    <div class="section-header">
+      <div class="section-num">12</div>
+      <h2 class="section-title">Чому саме зараз — і наступний крок</h2>
+    </div>
+
+    <div class="priority-list">
+      <div class="priority-item"><div class="priority-num">01</div><div class="priority-content"><h4>YouTube алгоритм «забуває» мертві канали</h4><p>Кожен місяць без публікації — канал втрачає позиції. Після 12+ місяців (де Добробут зараз) — канал фактично починає з нуля. Чим довше чекати — тим дорожче відновлення.</p><span class="priority-tag">Критично</span></div></div>
+      <div class="priority-item"><div class="priority-num">02</div><div class="priority-content"><h4>ОН Клінік нарощує відео-присутність щомісяця</h4><p>Єдиний серйозний конкурент у відео. Кожен місяць зволікання = ОН Клінік зміцнює позиції. Зараз розрив ще можна закрити. Через рік — буде значно складніше.</p><span class="priority-tag">Критично</span></div></div>
+      <div class="priority-item"><div class="priority-num">03</div><div class="priority-content"><h4>Конкуренти починають рухатись</h4><p>INTO-SANA має відео з 94K переглядів. DOC.UA — 8,750 підписників і активний подкаст. Хто першим побудує системний YouTube — займе #1 позицію в медичному сегменті. Добробут має найкращу стартову позицію.</p><span class="priority-tag">Важливо</span></div></div>
+      <div class="priority-item"><div class="priority-num">04</div><div class="priority-content"><h4>Медичний YouTube в Україні — blue ocean</h4><p>Жоден великий гравець не зайняв нішу системно. Це — вікно 6–12 місяців. Перший, хто побудує систему — стане «медичним YouTube #1». Лідерів не змінюють.</p><span class="priority-tag">Можливість</span></div></div>
+      <div class="priority-item"><div class="priority-num">05</div><div class="priority-content"><h4>Сезонність — запуск весною максимально ефективний</h4><p>Весна-осінь — пік медичних запитів (алергії, ГРВІ, підготовка до школи, check-ups). Запуск весною 2026 = максимальний ефект до осені. Кожен тиждень зволікання = втрата сезону.</p><span class="priority-tag">Timing</span></div></div>
+    </div>
+
+    <div class="stats-grid" style="margin-top: 48px;">
+      <div class="stat-card"><span class="stat-icon">📊</span><div class="stat-value">16 млрд</div><div class="stat-label">Переглядів BH Agency</div><div class="stat-sublabel">200+ каналів</div></div>
+      <div class="stat-card"><span class="stat-icon">🎬</span><div class="stat-value">1,500+</div><div class="stat-label">AI відео</div><div class="stat-sublabel">500M переглядів</div></div>
+      <div class="stat-card"><span class="stat-icon">📅</span><div class="stat-value">90</div><div class="stat-label">Днів до результату</div><div class="stat-sublabel">Гарантований запуск</div></div>
+      <div class="stat-card"><span class="stat-icon">💵</span><div class="stat-value">$2,000</div><div class="stat-label">Повна СИСТЕМА / міс</div><div class="stat-sublabel">vs від $25,000 традиційний</div></div>
+    </div>
+
+    <div class="cta-box">
+      <h3>Забронюйте 30-хвилинний дзвінок —<br>зробимо 1 AI-відео для вас безкоштовно</h3>
+      <p>Після дзвінка з нами — зробимо 1 AI-відео для вашого каналу безкоштовно. Покажемо як виглядає наша система на вашому реальному контенті. Без ризику, без зобов'язань.</p>
+      <a href="https://cal.com/bh-agency-essarm/30min?overlayCalendar=true" class="cta-btn" target="_blank">Забронювати дзвінок &rarr;</a>
+      <p style="margin-top:16px; font-size:0.82rem; color:rgba(17,17,16,0.55);">або напишіть: <a href="mailto:bhagency.ai@gmail.com" style="color:rgba(17,17,16,0.75); font-weight:700; text-decoration:underline;">bhagency.ai@gmail.com</a></p>
+    </div>
+  </section>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container" style="padding-left:40px;">
+    <div style="margin-bottom: 40px; padding: 20px 24px; background: var(--bg-card); border-radius: var(--radius); border: 1px solid var(--border-subtle);">
+      <div style="font-size: 0.7rem; color: var(--text-muted); line-height: 1.8; letter-spacing: 0.3px;">
+        <strong style="color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.65rem; font-family: var(--font-heading);">Методологія</strong><br>
+        Дані зібрано з відкритих джерел: YouTube (@MCDobrobut), Instagram (@dobrobut.mc, @onclinic.ua), Facebook, SocialBlade, dobrobut.com. Аналіз проведено BH Agency 26 березня 2026. Фінансові дані Добробуту — з публічних звітів та медіа. SEO-дані — Google Keyword Planner (Україна). Конкурентний аналіз — ручний збір + SocialBlade.
+      </div>
+    </div>
+    <div style="text-align: center; padding: 60px 20px 40px;">
+      <p style="font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 12px; font-family: var(--font-heading); font-weight: 700;">Підготовлено агентством</p>
+      <div class="footer-logo">BH<span>.</span>■</div>
+      <p style="color: var(--text-secondary); font-size: 15px; margin-bottom: 8px; font-family: var(--font-heading); font-weight: 600;">YouTube Growth × AI Video Production</p>
+      <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 24px;">16 млрд переглядів · 200+ каналів · 1,500+ AI відео · 500M переглядів</p>
+      <p style="color: var(--text-muted); font-size: 13px; line-height: 1.8; max-width: 600px; margin: 0 auto 30px;">
+        Готові перезапустити YouTube Добробуту за 90 днів і зробити вас <strong style="color:var(--text-primary);">#1 медичним відео-брендом України</strong>.
+      </p>
+      <div style="margin-bottom: 16px;">
+        <a href="https://cal.com/bh-agency-essarm/30min?overlayCalendar=true" target="_blank" style="display: inline-block; padding: 12px 36px; background: var(--lime); color: var(--bg-primary); text-decoration: none; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; border-radius: var(--radius); font-family: var(--font-heading); font-weight: 800; transition: var(--transition);" onmouseover="this.style.opacity='0.85'" onmouseout="this.style.opacity='1'">
+          Забронювати дзвінок &rarr;
+        </a>
+      </div>
+      <p style="color: var(--text-muted); font-size: 12px; margin-bottom: 30px;">
+        <a href="mailto:bhagency.ai@gmail.com" style="color: var(--lime); text-decoration: none; font-weight: 600;">bhagency.ai@gmail.com</a>
+      </p>
+      <div style="padding-top: 20px; border-top: 1px solid var(--border-subtle);">
+        <p style="color: var(--text-muted); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; font-family: var(--font-heading); font-weight: 600;">
+          Конфіденційно · Підготовлено виключно для Медичної Мережі «Добробут»
+        </p>
+      </div>
+      <div style="margin-top: 32px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.03);">
+        <p style="color: rgba(255,255,255,0.1); font-size: 9px; line-height: 1.7; max-width: 680px; margin: 0 auto; text-align: center;">
+          &copy; 2026 BH Agency. Всі права захищені. Цей документ є конфіденційним і підготовлений виключно для ознайомлення Медичної Мережі «Добробут».
+        </p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+function updateProgressBar() {
+  const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+  const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+  const progress = (scrollTop / scrollHeight) * 100;
+  document.getElementById('progressBar').style.width = progress + '%';
+}
+function updateBackToTop() {
+  const btn = document.getElementById('backToTop');
+  if (window.scrollY > 600) btn.classList.add('visible');
+  else btn.classList.remove('visible');
+}
+function updateSidebar() {
+  const sections = document.querySelectorAll('.section, .header');
+  const navLinks = document.querySelectorAll('.sidebar-nav a');
+  let current = '';
+  sections.forEach(section => {
+    if (window.scrollY >= section.offsetTop - 200) current = section.getAttribute('id');
+  });
+  navLinks.forEach(link => {
+    link.classList.remove('active');
+    if (link.getAttribute('href') === '#' + current) link.classList.add('active');
+  });
+}
+const isMobile = window.innerWidth <= 768;
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      const bars = entry.target.querySelectorAll('.animate-bar');
+      bars.forEach((bar, index) => {
+        setTimeout(() => {
+          if (bar.style.getPropertyValue('--target-width')) bar.style.width = bar.style.getPropertyValue('--target-width');
+          bar.classList.add('animated');
+        }, index * 150);
+      });
+    }
+  });
+}, { threshold: isMobile ? 0.02 : 0.08, rootMargin: isMobile ? '200px 0px' : '0px' });
+document.querySelectorAll('.section').forEach(s => observer.observe(s));
+setTimeout(() => {
+  document.querySelectorAll('.section').forEach(s => { if (!s.classList.contains('visible')) s.classList.add('visible'); });
+}, 2000);
+document.querySelector('.header')?.classList.add('visible');
+window.addEventListener('scroll', () => { updateProgressBar(); updateBackToTop(); updateSidebar(); }, { passive: true });
+updateProgressBar(); updateSidebar();
+</script>
+</body>
+</html>
